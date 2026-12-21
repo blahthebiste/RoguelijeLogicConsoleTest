@@ -55,11 +55,11 @@ public class Action : Events {
     
     // Whether this action can be used right now.
 	// Most actions should override this, but utilize this base version as well.
-	// Checks uses and valid targets. For now, modifiers are not considered.
+	// Checks uses and valid targets. Some modifiers are considered.
     public virtual bool canUse(Entity? target) {
 		// Use a copy of properties for determining targeting
 		ActionProperties hypotheticalProperties = ApplyPassiveProperties(properties);
-		if(hypotheticalProperties.hasLimitedUses && uses == 0) {
+		if(!hypotheticalProperties.bypassOutOfUses && hypotheticalProperties.hasLimitedUses && uses == 0) {
 			Console.WriteLine("No uses left.");
 			return false;
 		}
@@ -169,6 +169,7 @@ public class Action : Events {
 		}
 		else {
 			targetList.Add(mainTarget); // If we were passed a target, just use it
+			applyAboveBelow(mainTarget, properties, targetList);
 		}
 		owner!.onUseAction(this); // Trigger event; this can modify the target and modifier lists
 		if (targetList != null)
@@ -184,6 +185,14 @@ public class Action : Events {
 					else
 					{
 						Console.WriteLine(owner!.name + " attempting to use " + name + " on " + target!.name + "!");
+					}
+					// Run modifier code:
+					if (modifiers != null && modifiers.Count > 0)
+					{
+						foreach(Modifier modifier in modifiers)
+						{
+							modifier.beforeUseOnTarget(this, target);
+						}	
 					}
 					bool successOnThisTarget = this.useOnTarget(target);
 					// Run targeted modifier code:
@@ -205,6 +214,14 @@ public class Action : Events {
 		// Run the action code that does not target anyone
 		if (anySuccess || (!requiresTarget() && canUse(null)))
 		{
+			// Run modifier code:
+			if (modifiers != null && modifiers.Count > 0)
+			{
+				foreach(Modifier modifier in modifiers)
+				{
+					modifier.beforeUseOnce(this);
+				}	
+			}
 			anySuccess = useOnce() || anySuccess;
 		}
 		if (anySuccess)
@@ -230,7 +247,6 @@ public class Action : Events {
 			// Run the following event code only after action succeeds
 			if(owner!.hostile)
 			{
-				//Console.WriteLine("DEBUG: Triggering onEnemyUsedAction for every hero");
 				// Trigger onEnemyUsedAction for all heroes
 				foreach(Entity hero in Battlefield.PlayerSide)
 				{
@@ -239,7 +255,6 @@ public class Action : Events {
 			}
 			else
 			{
-				//Console.WriteLine("DEBUG: Triggering onEnemyUsedAction for every enemy");
 				// Trigger onEnemyUsedAction for all enemies
 				foreach(Entity enemy in Battlefield.EnemySide)
 				{
@@ -271,6 +286,7 @@ public class Action : Events {
 
 	// Gets a target list based on the current targeting type of the action
 	// List will be empty for target categories that cannot get a list automatically.
+	// This adds adjacent targets based on properties->hitsAbove and hitsBelow
 	public List<Entity> getTargets(TargetCategory category) {
 		// Use a copy of properties for determining targeting
 		ActionProperties hypotheticalProperties = ApplyPassiveProperties(properties);
@@ -289,6 +305,7 @@ public class Action : Events {
 				return targets;
 			case TargetCategory.SELF:
 				targets.Add(owner);
+				applyAboveBelow(owner, hypotheticalProperties, targets);
 				return targets;
 			case TargetCategory.ALL_ENEMIES:
 				if(owner.hostile) {
@@ -327,7 +344,8 @@ public class Action : Events {
 				if(entOpp != null)
 				{
 					Console.WriteLine("DEBUG: adding "+entOpp.name+" as opposing target.");
-					targets.Add(entOpp);	
+					targets.Add(entOpp);
+					applyAboveBelow(entOpp, hypotheticalProperties, targets);
 				}
 				return targets;
 			case TargetCategory.SINGLE_ALLY:
@@ -426,6 +444,47 @@ public class Action : Events {
 	// Uses getTargets as a baseline, with the default targetting for the action.
 	public void setTargets() {
 		this.targetList = getTargets();
+	}
+
+	// Safely grabs the entities above and/or below the target according to properties.
+	// Modifies the given target list.
+	public List<Entity> applyAboveBelow(Entity mainTarget, ActionProperties prop, List<Entity> targetList)
+	{
+		int targetIndex;
+        // Apply additional targets if applicable
+        if (!mainTarget.hostile)
+        {
+            targetIndex = Battlefield.PlayerSide.IndexOf(mainTarget);
+            if (prop.hitsAbove && targetIndex > 0)
+            {
+                Entity aboveTarget = Battlefield.PlayerSide[targetIndex - 1];
+                Console.WriteLine("Also hits target above.");
+				targetList.Add(aboveTarget);
+            }
+            if (prop.hitsBelow && targetIndex < (Battlefield.PlayerSide.Count - 1))
+            {
+                Entity belowTarget = Battlefield.PlayerSide[targetIndex + 1];
+                Console.WriteLine("Also hits target below.");
+				targetList.Add(belowTarget);
+            }
+        }
+        else
+        {
+            targetIndex = Battlefield.EnemySide.IndexOf(mainTarget);
+            if (prop.hitsAbove && targetIndex > 0)
+            {
+                Entity aboveTarget = Battlefield.EnemySide[targetIndex - 1];
+                Console.WriteLine("Also hits target above.");
+                targetList.Add(aboveTarget);
+            }
+            if (prop.hitsBelow && targetIndex < (Battlefield.EnemySide.Count - 1))
+            {
+                Entity belowTarget = Battlefield.EnemySide[targetIndex + 1];
+                Console.WriteLine("Also hits target below.");
+                targetList.Add(belowTarget);
+            }
+        }
+		return targetList;
 	}
 
 	// Useful for printing what would be shown to the player
@@ -532,6 +591,7 @@ public class Action : Events {
 				if(actionType == ActionType.SKILL && target.HasPassive("Skill-immune"))
 				{
 					Console.WriteLine(target.name + " could not be targeted, because they are immune to Skills.");
+					return false;
 				}
 				return opposingTeams;
 			case TargetCategory.ALL_ALLIES:

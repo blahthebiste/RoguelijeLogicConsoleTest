@@ -928,8 +928,9 @@ public static class CurrentRun
 
     // Attempts to equip the specified item to the hero.
     // If multiple action slots are valid options, prompts the user to choose.
-    // Errors if the item or hero is not found, or if the hero is exhausted
-    public static void equipItem(string itemName, string heroName)
+    // Errors if the item or hero is not found, or if the hero is exhausted.
+    // 'freeAction' bypasses the exhaust check.
+    public static void equipItem(string itemName, string heroName, bool freeAction = false)
     {
         PlayerCharacter? heroToEquip = null;
         EquipmentItem? itemToEquip = null;
@@ -964,7 +965,7 @@ public static class CurrentRun
                 }
             }
             // Finally, check if the hero can act:
-            if (heroToEquip != null && heroToEquip.exhausted)
+            if (heroToEquip != null && heroToEquip.exhausted && !freeAction)
             {
                 Console.WriteLine("ERROR: " + heroName + " cannot swap items because they are exhausted.");
                 return;

@@ -4,7 +4,7 @@ public class Dodging : StatusEffect {
     public Dodging(int amount, Entity owner) {
         this.amount = amount;
         this.name = "Dodging";
-        this.description = "Dodge the next X attacks.";
+        this.description = "Dodge the next X attacks this turn.";
         this.owner = owner;
     }
 
@@ -27,6 +27,11 @@ public class Dodging : StatusEffect {
         atk.damage = 0; // TODO: replace with proper dodge mechanic?
         this.Decrease(1); // Wears down by 1
         return base.onAttack(atk);
+    }
+
+    // Clear at start turn
+    public override void startOfTurn() {
+        this.Remove();
     }
 
 }

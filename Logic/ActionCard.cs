@@ -11,7 +11,6 @@ public class ActionCard
     public Entity? owner = null; // Some cards are tied to specific characters.
 
     public bool bypassExhausted = false; // Whether this card can be played even on an exhausted entity
-    public bool bypassOutOfUses = false; // Whether this card can be played on an action even when out of uses
 
     // Default constructor
     public ActionCard()
@@ -125,6 +124,9 @@ public class ActionCard
         }
 
         // Step 4: trigger pre-use effects if the card has any
+        // NOTE: this function should not be used to cause actual changes.
+        // Even if the action fails, is canceled, and refunded, this function will still go through.
+        // Use modifiers insetad if the logic needs to be cancelled along with the action.
         BeforeUse(entityToUseAction, target, actionToUse);
 
         // Step 5: actually use the action

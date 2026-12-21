@@ -15,9 +15,9 @@ public class RightfulHeir : Action {
         if (this.owner != null)
         {
             // TODO: This will error if used by an enemy character, currently
-            Battlefield.SummonEntity("Hand of the King", this.owner.hostile, 0, this.owner.name);
-            Battlefield.SummonEntity("Royal Sorcerer", this.owner.hostile, 0, this.owner.name);
-            Battlefield.SummonEntity("Deadeye Assassin", this.owner.hostile, 0, this.owner.name);
+            Battlefield.SummonEntity("Hand of the King", this.owner.hostile, 0, this.owner.name, true);
+            Battlefield.SummonEntity("Royal Sorcerer", this.owner.hostile, 0, this.owner.name, true);
+            Battlefield.SummonEntity("Deadeye Assassin", this.owner.hostile, 0, this.owner.name, true);
             return true;
         }
         else

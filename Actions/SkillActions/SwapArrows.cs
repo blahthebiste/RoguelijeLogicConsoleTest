@@ -1,7 +1,7 @@
 public class SwapArrows : Action {
 
     public SwapArrows() {
-        this.name = "SwapArrows";
+        this.name = "Swap Arrows";
         this.actionType = ActionType.SKILL;
         this.targetting = TargetCategory.SELF;
         this.magicNumber = 1;

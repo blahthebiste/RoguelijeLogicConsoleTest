@@ -5,7 +5,7 @@ public class IceWall : Action
     {
         this.name = "Ice Wall";
         this.actionType = ActionType.SPELL;
-        this.block = 18;
+        this.block = 16;
         this.hasLimitedUses = true;
         this.uses = 2;
         this.maxUses = this.uses;

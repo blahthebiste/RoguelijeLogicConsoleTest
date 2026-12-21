@@ -8,6 +8,14 @@ public class SplittingArrows : StatusEffect {
         this.owner = owner;
     }
 
+    // Hit above and below
+    public override ActionProperties ModifyActionProperties(ActionProperties prop)
+	{
+        prop.hitsAbove = true;
+        prop.hitsBelow = true;
+		return prop;
+	}
+
     // New version: only affect actions within the list. Modifies the action in place until it resolves.
     public override Action onUseAction(Action actionBeingUsed)
     {

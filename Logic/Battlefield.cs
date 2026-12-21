@@ -86,7 +86,7 @@ public static class Battlefield
         int permaBlockAmount = 0;
         foreach (Entity ally in PlayerSide.ToList())
         {
-            StatusEffect? permaBlock = ally.GetStatusEffect("PermaBlock");
+            StatusEffect? permaBlock = ally.GetStatusEffect("Perma-Block");
             if (permaBlock != null)
             {
                 Console.WriteLine(ally.name + " had Perma-Block; amount is " + permaBlock.amount);
@@ -461,7 +461,8 @@ public static class Battlefield
 
     // Adds a new entity to the battlefield.
     // hostile determines which side.
-    public static bool SummonEntity(string entityName, bool hostile, int index = 0, string? master = null)
+    // Force to bottom overrides index.
+    public static bool SummonEntity(string entityName, bool hostile, int index = 0, string? master = null, bool forceToBottom = false)
     {
         // First check if entity is a hero or entity:
         bool isHero = false;
@@ -486,6 +487,10 @@ public static class Battlefield
         newEntity.exhausted = true;
         if (hostile)
         { // Summoning to the enemy side.
+            if(forceToBottom)
+            {
+                index = EnemySide.Count-1;
+            }
             newEntity.hostile = true;
             newEntity.playerControlled = false;
             EnemySide.Insert(index, newEntity!);
@@ -495,6 +500,10 @@ public static class Battlefield
         }
         else
         { // Summoning to the player's side.
+            if(forceToBottom)
+            {
+                index = PlayerSide.Count-1;
+            }
             newEntity.hostile = false;
             if (isHero)
             {

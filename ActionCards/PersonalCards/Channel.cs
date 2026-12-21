@@ -4,21 +4,8 @@ public class Channel : ActionCard {
         this.name = this.originalName = "Channel";
         this.description = this.originalDescription = "Regain all Spell uses, then perform a spell action.";
         this.actionType = ActionType.SPELL;
-        this.bypassOutOfUses = true; // Can play this card even on actions which are out of uses
+        this.hiddenModifiers.Add(new RefreshUsesMod());
     }
 
-    public override bool BeforeUse(Entity entityToUseAction, Entity? target, Action hoveredAction)
-    {
-        // Restore spell uses.
-        foreach (Action action in entityToUseAction.ActionList)
-        {
-            if (action.actionType == ActionType.SPELL && action.hasLimitedUses && action.uses < action.maxUses)
-            {
-                Console.WriteLine("Regaining uses for " + action.name + " up to " + action.maxUses);
-                action.uses = action.maxUses;
-            }
-        }
-        return base.BeforeUse(entityToUseAction, target, hoveredAction);        
-    }
 
 }

@@ -328,7 +328,14 @@ public class Entity : Events
             Console.WriteLine("ERROR: entity is under player control, and should not automatically take their turn!");
             return;
         }
-        getNextAction().use(nextTarget, null); // Null modifier, entities outside of player control don't use cards
+        
+        Action nextAction = getNextAction();
+		// If owner is exhausted, they cannot act
+		if(exhausted && !nextAction.freeAction) {
+            Console.WriteLine(name+" cannot act, for they are exhausted!");
+            return;
+		}
+        nextAction.use(nextTarget, null); // Null modifier, entities outside of player control don't use cards
         Battlefield.TriggerOnActionResolved(getNextAction()); // Post-Resolve events for AI actions
         nextActionIndex++;
         if (nextActionIndex >= ActionListMinusPassives.Count)
@@ -354,6 +361,80 @@ public class Entity : Events
         List<int> targetPriorityList = new List<int>();
         switch (act.targetting)
         {
+            case TargetCategory.DEAD_ENEMY:
+                if (hostile)
+                {
+                    for (int i = 0; i < Battlefield.DeadHeroes.Count; i++)
+                    {
+                        targetPriorityList.Add(i);
+                    }
+                    CurrentRun.Shuffle(targetPriorityList);
+                    foreach (int targetIndex in targetPriorityList)
+                    {
+                        // Try each target in order.
+                        if (act.canUse(Battlefield.DeadHeroes[targetIndex]))
+                        {
+                            Console.WriteLine("Action " + act + " can be used on " + Battlefield.DeadHeroes[targetIndex].name + "!");
+                            return Battlefield.DeadHeroes[targetIndex];
+                        }
+                    }
+                }
+                else
+                { // If the entity is on the player's side:
+                    for (int i = 0; i < Battlefield.DeadEnemies.Count; i++)
+                    {
+                        targetPriorityList.Add(i);
+                    }
+                    CurrentRun.Shuffle(targetPriorityList);
+                    foreach (int targetIndex in targetPriorityList)
+                    {
+                        // Try each target in order.
+                        if (act.canUse(Battlefield.DeadEnemies[targetIndex]))
+                        {
+                            Console.WriteLine("Action " + act + " can be used on " + Battlefield.DeadEnemies[targetIndex].name + "!");
+                            return Battlefield.DeadEnemies[targetIndex];
+                        }
+                    }
+                }                
+                Console.WriteLine("Action has no valid targets.");
+                return null;
+            case TargetCategory.DEAD_ALLY:
+                if (hostile)
+                {
+                    for (int i = 0; i < Battlefield.DeadEnemies.Count; i++)
+                    {
+                        targetPriorityList.Add(i);
+                    }
+                    CurrentRun.Shuffle(targetPriorityList);
+                    foreach (int targetIndex in targetPriorityList)
+                    {
+                        // Try each target in order.
+                        if (act.canUse(Battlefield.DeadEnemies[targetIndex]))
+                        {
+                            Console.WriteLine("Action " + act + " can be used on " + Battlefield.DeadEnemies[targetIndex].name + "!");
+                            return Battlefield.DeadEnemies[targetIndex];
+                        }
+                    }
+                }
+                else
+                { // If the entity is on the player's side:
+                    for (int i = 0; i < Battlefield.DeadHeroes.Count; i++)
+                    {
+                        targetPriorityList.Add(i);
+                    }
+                    CurrentRun.Shuffle(targetPriorityList);
+                    foreach (int targetIndex in targetPriorityList)
+                    {
+                        // Try each target in order.
+                        if (act.canUse(Battlefield.DeadHeroes[targetIndex]))
+                        {
+                            Console.WriteLine("Action " + act + " can be used on " + Battlefield.DeadHeroes[targetIndex].name + "!");
+                            return Battlefield.DeadHeroes[targetIndex];
+                        }
+                    }
+                }                
+                Console.WriteLine("Action has no valid targets.");
+                return null;
             case TargetCategory.SINGLE_ENEMY:
                 if (hostile)
                 {
@@ -389,7 +470,6 @@ public class Entity : Events
                         }
                     }
                 }
-
                 Console.WriteLine("Action has no valid targets.");
                 return null;
             case TargetCategory.SINGLE_ALLY:
@@ -686,44 +766,6 @@ public class Entity : Events
             if (action.equippedItem != null)
             {
                 atk = action.equippedItem.onAttack(atk);
-            }
-        }
-        int targetIndex;
-        // Apply additional targets if applicable
-        if (!atk.target.hostile)
-        {
-            targetIndex = Battlefield.PlayerSide.IndexOf(atk.target);
-            if (atk.hitsAbove && targetIndex > 0)
-            {
-                Entity aboveTarget = Battlefield.PlayerSide[targetIndex - 1];
-                Attack aboveAtk = new Attack(atk, aboveTarget);
-                Console.WriteLine("Also hits target above.");
-                aboveTarget.onReceiveAttack(aboveAtk);
-            }
-            if (atk.hitsBelow && targetIndex < (Battlefield.PlayerSide.Count - 1))
-            {
-                Entity belowTarget = Battlefield.PlayerSide[targetIndex + 1];
-                Attack belowAtk = new Attack(atk, belowTarget);
-                Console.WriteLine("Also hits target below.");
-                belowTarget.onReceiveAttack(belowAtk);
-            }
-        }
-        else
-        {
-            targetIndex = Battlefield.EnemySide.IndexOf(atk.target);
-            if (atk.hitsAbove && targetIndex > 0)
-            {
-                Entity aboveTarget = Battlefield.EnemySide[targetIndex - 1];
-                Attack aboveAtk = new Attack(atk, aboveTarget);
-                Console.WriteLine("Also hits target above.");
-                aboveTarget.onReceiveAttack(aboveAtk);
-            }
-            if (atk.hitsBelow && targetIndex < (Battlefield.EnemySide.Count - 1))
-            {
-                Entity belowTarget = Battlefield.EnemySide[targetIndex + 1];
-                Attack belowAtk = new Attack(atk, belowTarget);
-                Console.WriteLine("Also hits target below.");
-                belowTarget.onReceiveAttack(belowAtk);
             }
         }
         return atk;

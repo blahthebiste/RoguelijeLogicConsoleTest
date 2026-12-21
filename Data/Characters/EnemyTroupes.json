@@ -7,8 +7,6 @@
 			"Pengoon",
 			"Pengoon",
 			"Pengoon",
-			"Pengoon",
-			"Pengoon",
 			"Pengoon"
 		]
 	},
@@ -110,9 +108,7 @@
 		"Description": "With the King's Court defeated, the king reveals his true form...",
 		"Difficulty": 15,
 		"EnemyList": [
-			"Frozen Core",
 			"Ice Dragon",
-			"Frozen Core",
 			"Sword in the Stone"
 		]
 	}

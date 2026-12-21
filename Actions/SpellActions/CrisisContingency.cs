@@ -31,7 +31,7 @@ public class CrisisContingency : Action {
             return false;    
         }
         // Base version of canUse will handle dead targeting for us
-        return base.canUse(target);
+        return base.CanTarget(target);
     }
 
     public override bool useOnTarget(Entity? target)

@@ -115,7 +115,7 @@
 			"Pickpocket"
 		],
 		"UpgradeList": [
-			
+			"Rogue"
 		]
 	},
 	{
@@ -160,10 +160,27 @@
 		"PersonalCard": "Coordinate",
 		"ActionList": [
 			"Shoot",
+			"SwapArrows",
 			"Cover",
 			"Tend",
-			"SwapArrows",
 			"Leadership"
+		],
+		"UpgradeList": [
+			
+		]
+	},
+	{
+		"Name": "Rogue",
+		"Description": "Steals items, stabs enemies",
+		"HP": 11,
+		"Level":2,
+		"PersonalCard": "Flank",
+		"ActionList": [
+			"Backflip",
+			"Rest",
+			"DaggerThrow",
+			"Backstab",
+			"LootChest"
 		],
 		"UpgradeList": [
 			

@@ -6,6 +6,7 @@ public class ActionProperties
 {
     public ActionType actionType;
     public bool hasLimitedUses = false;
+    public bool bypassOutOfUses = false;
     public bool ignoresTaunt = false;
     public bool ignoresDodge = false;
     public bool ignoresBlock = false;

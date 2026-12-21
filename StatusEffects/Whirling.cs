@@ -7,6 +7,14 @@ public class Whirling : StatusEffect {
         this.owner = owner;
     }
 
+    // Hit above and below
+    public override ActionProperties ModifyActionProperties(ActionProperties prop)
+	{
+        prop.hitsAbove = true;
+        prop.hitsBelow = true;
+		return prop;
+	}
+    
     // Also hit adjacent targets (above and below)
     public override Attack onAttack(Attack atk) {
         atk.hitsAbove = true;

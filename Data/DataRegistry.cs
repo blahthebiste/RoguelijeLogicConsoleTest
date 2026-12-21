@@ -245,6 +245,8 @@ public static class DataRegistry {
                     return new Coordinate();
                 case "engage":
                     return new Engage();
+                case "flank":
+                    return new Flank();
                 case "reposition":
                     return new Reposition();
                 case "safe haven":
@@ -305,6 +307,8 @@ public static class DataRegistry {
                     return new Whack();
 
                 //==========DEFENDS==========
+                case "backflip":
+                    return new Backflip();
                 case "block":
                     return new Block();
                 case "counter":
@@ -383,6 +387,8 @@ public static class DataRegistry {
                     return new Breathe();
                 case "focus":
                     return new Focus();
+                case "gatherbreath":
+                    return new GatherBreath();
                 case "idle":
                     return new Idle();
                 case "nock":
@@ -417,6 +423,8 @@ public static class DataRegistry {
                     return new Connive();
                 case "crouch":
                     return new Crouch();
+                case "daggerthrow":
+                    return new DaggerThrow();
                 case "daze":
                     return new Daze();
                 case "devour":
@@ -437,6 +445,8 @@ public static class DataRegistry {
                     return new Snipe();
                 case "subtlepoison":
                     return new SubtlePoison();
+                case "swaparrows":
+                    return new SwapArrows();
                 case "takeaim":
                     return new TakeAim();
                 case "taunt":
@@ -499,6 +509,8 @@ public static class DataRegistry {
                     return new Lightning();
                 case "livingflame":
                     return new LivingFlame();
+                case "lootchest":
+                    return new LootChest();
                 case "mirrorarmor":
                     return new MirrorArmor();
                 case "mirrorforce":

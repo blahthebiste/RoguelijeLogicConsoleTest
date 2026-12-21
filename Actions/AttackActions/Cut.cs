@@ -25,6 +25,7 @@ public class Cut : Action {
         }
         // Deal damage to the target.
         Attack atk = new Attack(properties, this.owner!, target);
+        Battlefield.performAttack(atk);
         if(hit_twice)
         {
             // Second hit

@@ -254,11 +254,11 @@ void startRun() {
 // Skips the party selection process to start the run immediately
 void setDefaultParty()
 {
-    PlayerCharacter p1 = new PlayerCharacter("Archer");
+    PlayerCharacter p1 = new PlayerCharacter("Knight");
     CurrentRun.Party.Add(p1);
-    PlayerCharacter p2 = new PlayerCharacter("Barbarian");
+    PlayerCharacter p2 = new PlayerCharacter("Swordsman");
     CurrentRun.Party.Add(p2);
-    PlayerCharacter p3 = new PlayerCharacter("Thief");
+    PlayerCharacter p3 = new PlayerCharacter("Rogue");
     CurrentRun.Party.Add(p3);
     zoneSelection();
     depart();
@@ -278,7 +278,7 @@ void depart() {
     }
     Console.WriteLine("\n\tAnd we're off! Generating zone...");
     CurrentRun.SetZone(nextZoneID);
-    CurrentRun.ZoneProgress = 1; // Change this to debug fights
+    CurrentRun.ZoneProgress = 9; // Change this to debug fights
     CurrentRun.GenerateNextCombat();
 }
 

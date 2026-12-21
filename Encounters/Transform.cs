@@ -33,7 +33,7 @@ public class Transform : Encounter {
             if (cmd.ToLower().Trim() == "exit" || cmd.ToLower().Trim() == "quit")
             {
                 Console.WriteLine("");
-                Console.WriteLine("Exiting Forge.");
+                Console.WriteLine("Exiting encounter.");
                 return;
             }
             if (cmd.Split().Length != 1) continue;
@@ -43,7 +43,7 @@ public class Transform : Encounter {
                 if (cardSelection <= i && cardSelection > 0)
                 {
                     ActionCard selectedCard;
-                    if (cardSelection < CurrentRun.MasterDeck.Count)
+                    if (cardSelection <= CurrentRun.MasterDeck.Count)
                     {
                         selectedCard = CurrentRun.MasterDeck[cardSelection - 1];
                     }

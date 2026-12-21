@@ -226,24 +226,25 @@
 			"Duel",
 			"Obstruct",
 			"Cut",
-			"IceWall"
+			"Counter"
 		]
 	},
 	{
 		"Name": "Royal Sorcerer",
-		"Description": "The kingdom's greatest summoner.",
-		"HP":16,
+		"Description": "The kingdom's greatest.",
+		"HP":18,
 		"ActionList": [
 			"Duel",
 			"MirrorArmor",
-			"PrepareRitual",
-			"ConjureGuardian"
+			"Zap",
+			"IceSpike",
+			"Hex"
 		]
 	},
 	{
 		"Name": "Deadeye Assassin",
 		"Description": "Never misses.",
-		"HP":14,
+		"HP":15,
 		"ActionList": [
 			"Duel",
 			"Dodge",
@@ -277,6 +278,7 @@
 		"HP":150,
 		"ActionList": [
 			"TakeFlight",
+			"GatherBreath",
 			"FrostBreath",
 			"Dive",
 			"Jaws"
@@ -285,7 +287,7 @@
 	{
 		"Name": "Sword in the Stone",
 		"Description": "Even the monstrous Winter King could not wrench it free.",
-		"HP":5,
+		"HP":0,
 		"ActionList": [
 			"MadeOfStone",
 			"SkillImmune",

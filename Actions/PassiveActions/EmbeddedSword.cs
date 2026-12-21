@@ -1,10 +1,24 @@
 public class EmbeddedSword : Action {
 
+    PlayerCharacter? lastAttacker;
+
     public EmbeddedSword()
     {
         this.name = "Embedded Sword";
         this.actionType = ActionType.PASSIVE;
         this.description = "The sword calls to you.";
+        this.lastAttacker = null;
+    }
+
+
+    // Track who is responsible for the killing blow
+    public override Attack onReceiveAttack(Attack atk)
+    {
+        if(atk.source is PlayerCharacter)
+        {
+            lastAttacker = (PlayerCharacter)atk.source;            
+        }
+        return atk;
     }
 
     // Grant Excalibur (for this combat only)
@@ -19,5 +33,8 @@ public class EmbeddedSword : Action {
         sword.temporary = true;
         sword.AddToInventory();
         Console.WriteLine("You have unseated the blade. The King's Court await your command.");
+        if(lastAttacker != null) {
+            CurrentRun.equipItem(sword.name, lastAttacker.name, true);
+        }
     }
 }
