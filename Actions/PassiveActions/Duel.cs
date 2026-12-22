@@ -17,17 +17,17 @@ public class Duel : Action
     {// Check if the action was used by a hero. If so, they become our locked target
         if (lockedTarget != null)
         {
-            Console.WriteLine("Not locking; already locked to "+lockedTarget.name);
+            //Console.WriteLine("Not locking; already locked to "+lockedTarget.name);
             return actionBeingUsed;
         }
         if (actionBeingUsed.owner == null)
         {
-            Console.WriteLine("Not locking; action being used has null owner");
+            Console.WriteLine("ERROR: Not locking; action being used has null owner");
             return actionBeingUsed;
         }
         if (this.owner == null)
         {
-            Console.WriteLine("Not locking; Duel action has null owner");
+            Console.WriteLine("ERROR: Not locking; Duel action has null owner");
             return actionBeingUsed;
         }
         if (Battlefield.PlayerSide.Contains(actionBeingUsed.owner) && !actionBeingUsed.owner.HasStatusEffect("Locked"))

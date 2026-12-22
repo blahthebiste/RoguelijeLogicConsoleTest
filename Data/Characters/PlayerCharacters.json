@@ -176,10 +176,10 @@
 		"Level":2,
 		"PersonalCard": "Flank",
 		"ActionList": [
+			"TwinSlash",
 			"Backflip",
 			"Rest",
 			"DaggerThrow",
-			"Backstab",
 			"LootChest"
 		],
 		"UpgradeList": [

@@ -7,7 +7,7 @@ public class DaggerThrow : Action {
         this.damage = 5;
         this.freeAction = true;
         this.hasLimitedUses = true;
-        this.uses = 4;
+        this.uses = 3;
         this.maxUses = this.uses;
         this.targetting = TargetCategory.SINGLE_ENEMY;
         this.description = "Free Action. Deal "+this.damage+" damage.";

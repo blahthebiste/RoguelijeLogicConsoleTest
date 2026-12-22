@@ -489,7 +489,7 @@ public static class Battlefield
         { // Summoning to the enemy side.
             if(forceToBottom)
             {
-                index = EnemySide.Count-1;
+                index = EnemySide.Count;
             }
             newEntity.hostile = true;
             newEntity.playerControlled = false;
@@ -502,7 +502,7 @@ public static class Battlefield
         { // Summoning to the player's side.
             if(forceToBottom)
             {
-                index = PlayerSide.Count-1;
+                index = PlayerSide.Count;
             }
             newEntity.hostile = false;
             if (isHero)

@@ -214,8 +214,7 @@
 		"HP":40,
 		"ActionList": [
 			"Royal",
-			"Wait",
-			"CrisisContingency"
+			"Wait"
 		]
 	},
 	{

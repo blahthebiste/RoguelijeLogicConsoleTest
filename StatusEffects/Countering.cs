@@ -9,6 +9,7 @@ public class Countering : StatusEffect {
         this.owner = owner;
         strikeInstance = new Strike();
         strikeInstance.owner = owner;
+        strikeInstance.freeAction = true;
     }
 
     // Counter attacks with Strike
