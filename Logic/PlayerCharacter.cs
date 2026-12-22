@@ -72,12 +72,12 @@ public class PlayerCharacter : Entity {
         }
         if(validActions.Count == 0)
         {
-            Console.WriteLine("DEBUG: no matching actions found.");
+            // Console.WriteLine("DEBUG: no matching actions found.");
             return false;    
         }
         if(validActions.Count == 1)
         {
-            Console.WriteLine("DEBUG: 1 matching action found, using...");
+            // Console.WriteLine("DEBUG: 1 matching action found, using...");
             return validActions[0].promptUse();
         }
         // At this point, there must be more than 1 valid action. Ask the player which one to use.

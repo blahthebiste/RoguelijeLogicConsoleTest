@@ -24,13 +24,13 @@ public class AscensionBook1 : Item {
                 // First check if the character is a valid level
                 if(pc.Level > 1)
                 {
-                    Console.WriteLine("DEBUG: Cannot level up "+pc.name+"; they are already level "+pc.Level);
+                    //Console.WriteLine("DEBUG: Cannot level up "+pc.name+"; they are already level "+pc.Level);
                     continue;
                 }
                 // Then check that their upgrade list is not empty:
                 if(pc.UpgradeList == null || pc.UpgradeList.Count < 1)
                 {
-                    Console.WriteLine("DEBUG: Cannot level up "+pc.name+"; they have no valid characters to level up into!");
+                    //Console.WriteLine("DEBUG: Cannot level up "+pc.name+"; they have no valid characters to level up into!");
                     continue;
                 }
                 // Valid hero found. Print them out.

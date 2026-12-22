@@ -15,7 +15,7 @@ public class RampageVictim : StatusEffect
 
     public override void onDeath()
     {
-        Console.WriteLine("DEBUG: initiating Rampage onDeath from "+owner.name+"("+owner.getIndex()+")");
+        // Console.WriteLine("DEBUG: initiating Rampage onDeath from "+owner.name+"("+owner.getIndex()+")");
         // Do nothing if the owner was not overkilled.
         if(owner == null || owner.currentHP > -1)
         {
@@ -35,34 +35,35 @@ public class RampageVictim : StatusEffect
         // Check for targets:
         if(ValidTargets.Count < 1)
         {
-            Console.WriteLine("DEBUG: no more enemies to chain to!");
+            // Console.WriteLine("DEBUG: no more enemies to chain to!");
             base.onDeath();
             return;
         }
         // Select target randomly:
         targetIndex = CurrentRun.rng.Next(0, ValidTargets.Count);
         nextTarget = ValidTargets[targetIndex];
-        Console.WriteLine("DEBUG: chaining to "+nextTarget.name+", index="+targetIndex);
+        // Console.WriteLine("DEBUG: chaining to "+nextTarget.name+", index="+targetIndex);
         if (nextTarget == null)
         {
-            Console.WriteLine("DEBUG: no more allies to chain to!");
+            // Console.WriteLine("DEBUG: no more allies to chain to!");
             base.onDeath();
             return;
         }
         if(nextTarget.HasStatusEffect("Rampage Victim"))
         {
-            Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they have already been targeted by Rampage during this attack!");
+            // Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they have already been targeted by Rampage during this attack!");
             base.onDeath();
             return;
         }
         if(!nextTarget.isAlive() || Battlefield.DyingEntities.Contains(nextTarget))
         {
-            Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they are already dead or inanimate!");
+            // Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they are already dead or inanimate!");
             base.onDeath();
             return;
         }
         // Owners current HP will be the overkill damage.
         this.decimateInstance.properties.damage = -1*owner.currentHP;
+        Console.WriteLine("Rampage chains to "+nextTarget.name+", index="+targetIndex);
         this.decimateInstance.useOnTarget(nextTarget); // Currently modifiers are not chained.
         base.onDeath();
     }
@@ -70,7 +71,7 @@ public class RampageVictim : StatusEffect
     public override void onActionResolved(Action actionUsed)
     {
         // Remove this effect, regardless of what action was used or what the result was
-        Console.WriteLine("DEBUG: onActionResolved in Rampage Victim");
+        // Console.WriteLine("DEBUG: onActionResolved in Rampage Victim");
         this.Decrease(1);        
     }
 

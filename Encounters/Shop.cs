@@ -2,9 +2,22 @@ public class Shop : Encounter {
 
     List<EquipmentItem> offeredItems;
     ActionCard? offeredCard;
-    Modifier? offeredModifier; // NYI
+    Modifier? offeredModifier;
+    int minTier1ItemPrice = 50;
+    int maxTier1ItemPrice = 90;
+    int minTier2ItemPrice = 190;
+    int maxTier2ItemPrice = 250;
+    int minTier3ItemPrice = 360;
+    int maxTier3ItemPrice = 740;
     int cardPrice;
+    int minBasicCardPrice = 1;
+    int minAdvancedCardPrice = 25;
+    int maxBasicCardPrice = 9;
+    int maxAdvancedCardPrice = 55;
     int modifierPrice;
+    int minModifierPrice = 20;
+    int maxModifierPrice = 40;
+    List<int> ItemPriceList;
 
     Dictionary<int, object> ShopOffers;
 
@@ -13,6 +26,7 @@ public class Shop : Encounter {
         this.description = "Purchase items, cards, and modifiers.";
         // Init offers
         offeredItems = new List<EquipmentItem>();
+        ItemPriceList = new List<int>();
         ShopOffers = new Dictionary<int, object>();
     }
 
@@ -26,10 +40,17 @@ public class Shop : Encounter {
         // Generate 3 items. getRandomItemFromPool always gives us an item, even if the pool was exhausted (Rubber Duck)
         while(offeredItems.Count < 3) {
             EquipmentItem itemOffer = CurrentRun.getRandomItemFromPool(1, true); // For now, offered items are removed from the pool
-            if(itemOffer.price != null) { // Skip items with no price assigned (are we ok with them being removed from the pool?)
-                offeredItems.Add(itemOffer);
-                Console.WriteLine("Added "+itemOffer.name+" to shop");
+            if(itemOffer.price != null) {
+                ItemPriceList.Add(itemOffer.price.GetValueOrDefault()); // Price is not null, but have to convert anyways (grr)
             }
+            else
+            {
+                // For null prices, just use default values:
+                int itemPrice = getRandomItemPrice(itemOffer);
+                ItemPriceList.Add(itemPrice);
+            }
+            offeredItems.Add(itemOffer);
+            Console.WriteLine("Added "+itemOffer.name+" to shop");
         }
 
         // Select offered card
@@ -38,9 +59,10 @@ public class Shop : Encounter {
         Console.WriteLine("Added "+offeredCard.name+" to shop");
 
         // Select offered Modifier:
-        // TODO
-        // Console.WriteLine("Added "+offeredModifier.name+" to shop");
-        modifierPrice = CurrentRun.rng.Next(25, 45);
+        CurrentRun.Shuffle(CurrentRun.ModifierPool);
+        offeredModifier = CurrentRun.ModifierPool[0];
+        modifierPrice = getRandomModifierPrice(offeredModifier);
+        Console.WriteLine("Added "+offeredModifier.name+" to shop");
 
         // Display the items on offer
         while(true) {
@@ -173,9 +195,37 @@ public class Shop : Encounter {
         }
     }
 
-    // Eventually this will take into account the card's rarity, but for now just roll rng
+    // Generate a random price based on the given item tier.
+    public int getRandomItemPrice(EquipmentItem item) {
+        switch(item.tier)
+        {
+            case 1:
+                return CurrentRun.rng.Next(minTier1ItemPrice, maxTier1ItemPrice+1);
+            case 2:
+                return CurrentRun.rng.Next(minTier2ItemPrice, maxTier2ItemPrice+1);
+            case 3:
+                return CurrentRun.rng.Next(minTier3ItemPrice, maxTier3ItemPrice+1);
+            default:
+                Console.WriteLine("ERROR: item has no tier!");
+                return 9999;
+        }
+    }
+
+    // Basic cards are much cheaper.
     public int getRandomCardPrice(ActionCard card) {
+        if(card.name.Contains("Basic"))
+        {
+            return CurrentRun.rng.Next(minBasicCardPrice, maxBasicCardPrice+1);
+        }
+        else
+        {
+            return CurrentRun.rng.Next(minAdvancedCardPrice, maxAdvancedCardPrice+1);
+        }
+    }
+
+    // Eventually this will take into account the modifier's rarity, but for now just roll rng
+    public int getRandomModifierPrice(Modifier mod) {
         // TODO
-        return CurrentRun.rng.Next(20, 41);
+        return CurrentRun.rng.Next(minModifierPrice, maxModifierPrice+1);
     }
 }

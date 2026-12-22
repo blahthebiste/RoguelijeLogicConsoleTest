@@ -61,7 +61,7 @@ public static class CardManager {
 			{
 				Hand.Add(card);
 				DrawPile.Remove(card);
-				Console.WriteLine("DEBUG: Drew "+card.name+".");
+				Console.WriteLine("Drew "+card.name+".");
 				return;
 			}
 		}
@@ -72,7 +72,7 @@ public static class CardManager {
 			if(card.actionType == cardType)
 			{
 				foundMatchInDiscardPile = true;
-				Console.WriteLine("DEBUG: Found matching card, "+card.name+", in discard pile. Reshuffling.");
+				// Console.WriteLine("DEBUG: Found matching card, "+card.name+", in discard pile. Reshuffling.");
 				break;
 			}
 		}

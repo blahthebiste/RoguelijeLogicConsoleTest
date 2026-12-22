@@ -132,13 +132,13 @@ public static class CurrentRun
         {
             // There is room in the party; add them immediately
             Party.Add(newPartyMember);
-            Console.WriteLine("DEBUG: added "+newPartyMember.name+" to party.");
+            Console.WriteLine(newPartyMember.name+" joined the party!");
         }
         else
         {
             // Party is full; send them to the bench.
             Bench.Add(newPartyMember);
-            Console.WriteLine("DEBUG: added "+newPartyMember.name+" to bench.");
+            Console.WriteLine(newPartyMember.name+" joined the party! (They will wait on the Bench.)");
         }
     }
 
@@ -196,13 +196,13 @@ public static class CurrentRun
         {
             // They were in the party.
             Party.Remove(partyMember);
-            Console.WriteLine("DEBUG: removed "+partyMember.name+" from party.");
+            // Console.WriteLine("DEBUG: removed "+partyMember.name+" from party.");
         }
         else
         {
             // They were on the bench.
             Bench.Remove(partyMember);
-            Console.WriteLine("DEBUG: removed "+partyMember.name+" from bench.");
+            // Console.WriteLine("DEBUG: removed "+partyMember.name+" from bench.");
         }
     }
 
@@ -323,19 +323,19 @@ public static class CurrentRun
     // When the player wins, give them stuff.
     public static void DistributeCombatRewards()
     {
-        int minMoneyReward = 40;
-        int maxMoneyReward = 60;
+        int minMoneyReward = 35;
+        int maxMoneyReward = 55;
         // Generate rewards based on the ZoneProgress.
-        if (ZoneProgress % 10 == 0) // Every 10th stage is a Boss combat
+        if (ZoneProgress % 10 == 0) // Every 10th stage is a Boss combat, triple money
         {
-            minMoneyReward += 60;
-            maxMoneyReward += 80;
+            minMoneyReward *= 3;
+            maxMoneyReward *= 3;
             GenerateNextChaosTome(); // TODO: make claimable combat reward
         }
-        else if (ZoneProgress % 3 == 0) // Every 3rd stage is a MiniBoss combat
+        else if (ZoneProgress % 3 == 0) // Every 3rd stage is a MiniBoss combat, double money
         {
-            minMoneyReward += 40;
-            maxMoneyReward += 60;
+            minMoneyReward *= 2;
+            maxMoneyReward *= 2;
             // Don't add ascension book to inventory; just use it immediately.
             //NextCombatReward.itemRewards.Add(new AscensionBook1());
             AscensionBook1 levelUpBook = new AscensionBook1();

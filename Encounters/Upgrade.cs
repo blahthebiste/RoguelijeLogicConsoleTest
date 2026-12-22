@@ -11,7 +11,7 @@ public class Upgrade : Encounter {
         Console.WriteLine(this.name);
         Console.WriteLine(this.description);
         Console.WriteLine("");
-        // Geta random one
+        // Get a random one
         CurrentRun.Shuffle(CurrentRun.ModifierPool);
         Modifier newModifier = CurrentRun.ModifierPool[0];
         CurrentRun.Inventory.Add(newModifier);

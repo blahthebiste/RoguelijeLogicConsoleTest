@@ -343,7 +343,7 @@ public class Action : Events {
 				Entity? entOpp = getOpposingTarget(owner);
 				if(entOpp != null)
 				{
-					Console.WriteLine("DEBUG: adding "+entOpp.name+" as opposing target.");
+					// Console.WriteLine("DEBUG: adding "+entOpp.name+" as opposing target.");
 					targets.Add(entOpp);
 					applyAboveBelow(entOpp, hypotheticalProperties, targets);
 				}
@@ -371,7 +371,7 @@ public class Action : Events {
 	// Uses math to approximate which enemy is closest to "across" from the action user.
 	public Entity? getOpposingTarget(Entity owner)
 	{
-		Console.WriteLine("DEBUG: selecting opposing target automatically");
+		// Console.WriteLine("DEBUG: selecting opposing target automatically");
 		int ownerIndex; // We will keep this 0-indexed.
 		int ownerTeamCount;
 		decimal ownerTeamCenterPosition; // We will keep this 0-indexed.

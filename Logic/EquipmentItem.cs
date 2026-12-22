@@ -113,7 +113,7 @@ public class EquipmentItem : Item {
             foreach(PlayerCharacter pc in CurrentRun.Party){
                 if(this.numberMatchingActions(pc) == 0)
                 {
-                    Console.WriteLine("DEBUG: "+pc.name+" has no matching actions.");    
+                    // Console.WriteLine("DEBUG: "+pc.name+" has no matching actions.");    
                     continue;
                 }
                 Console.WriteLine("["+(++index)+"] "+pc.name);
@@ -131,14 +131,14 @@ public class EquipmentItem : Item {
                 if(n <= index && n > 0) {
                     // Valid hero selection.
                     hero = CurrentRun.Party[n-1];
-                    Console.WriteLine("DEBUG: Selected "+hero.name+".");
+                    // Console.WriteLine("DEBUG: Selected "+hero.name+".");
                     // Now select action to equip to:
                     // search for valid actions:
                     List<Action> validActions = new List<Action>();
                     foreach(Action act in hero.ActionList){
                         if(matchesActionType(act))
                         {
-                            Console.WriteLine("DEBUG: Valid action found: "+act.name);
+                            // Console.WriteLine("DEBUG: Valid action found: "+act.name);
                             validActions.Add(act);
                         }                            
                     }
@@ -150,7 +150,7 @@ public class EquipmentItem : Item {
                     if(validActions.Count == 1)
                     {
                         // Equip item
-                        Console.WriteLine("DEBUG: only 1 valid action found, auto-equipping: "+validActions[0].name);
+                        // Console.WriteLine("DEBUG: only 1 valid action found, auto-equipping: "+validActions[0].name);
                         Equip(validActions[0]);
                         return;
                     }

@@ -400,7 +400,7 @@ public static class Battlefield
         {
             if(DyingEntities.Contains(EnemySide[i]))
             {
-                Console.WriteLine("DEBUG: We are already resolving death for "+EnemySide[i].name+"("+i+")");
+                // Console.WriteLine("DEBUG: We are already resolving death for "+EnemySide[i].name+"("+i+")");
                 continue;
             }
             if (!EnemySide[i].isAlive() && !EnemySide[i].isInanimate)
@@ -412,7 +412,7 @@ public static class Battlefield
         {
             if(DyingEntities.Contains(PlayerSide[i]))
             {
-                Console.WriteLine("DEBUG: We are already resolving death for "+PlayerSide[i].name+"("+i+")");
+                // Console.WriteLine("DEBUG: We are already resolving death for "+PlayerSide[i].name+"("+i+")");
                 continue;
             }
             if (!PlayerSide[i].isAlive() && !PlayerSide[i].isInanimate)

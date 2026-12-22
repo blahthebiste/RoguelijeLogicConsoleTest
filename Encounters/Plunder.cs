@@ -11,7 +11,7 @@ public class Plunder : Encounter {
         Console.WriteLine(this.name);
         Console.WriteLine(this.description);
         Console.WriteLine("");
-        int randomMoneyReward = CurrentRun.rng.Next(10, 61);
+        int randomMoneyReward = CurrentRun.rng.Next(31, 100);
         CurrentRun.Money += randomMoneyReward;
         Console.WriteLine("Found $" + randomMoneyReward+".");
     }

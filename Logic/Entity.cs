@@ -81,7 +81,7 @@ public class Entity : Events
     // Prints out full details about the entity
     public override string ToString()
     {
-        string str = name;
+        string str = name + " -- " + description;
         str += "\nHP: " + currentHP + "/" + maxHP;
         str = str + "\nActions:";
         for (int i = 0; i < ActionList.Count; i++)
@@ -848,10 +848,10 @@ public class Entity : Events
         // Can NEVER trigger more than once, unless the entity has been revived.
         if(hasDied)
         {
-            Console.WriteLine("DEBUG: skipping onDeath for "+this.name+"("+getIndex()+") (already triggered)");
+            // Console.WriteLine("DEBUG: skipping onDeath for "+this.name+"("+getIndex()+") (already triggered)");
             return;
         }
-        Console.WriteLine("DEBUG: onDeath for "+this.name+"("+getIndex()+")");  
+        // Console.WriteLine("DEBUG: onDeath for "+this.name+"("+getIndex()+")");  
         hasDied = true;
         foreach (StatusEffect effect in EffectList.ToList())
         {

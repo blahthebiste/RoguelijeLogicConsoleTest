@@ -17,7 +17,7 @@ public class ChainLightning : StatusEffect
 
     public override void onDeath()
     {
-        Console.WriteLine("DEBUG: initiating chain lightning onDeath from "+owner.name+"("+owner.getIndex()+")");
+        // Console.WriteLine("DEBUG: initiating chain lightning onDeath from "+owner.name+"("+owner.getIndex()+")");
         // Do nothing if the owner was not overkilled.
         if(owner == null || owner.currentHP > -1)
         {
@@ -31,7 +31,7 @@ public class ChainLightning : StatusEffect
             // Check for enemies:
             if(Battlefield.EnemySide.Count < 2)
             {
-                Console.WriteLine("DEBUG: no more enemies to chain to!");
+                // Console.WriteLine("DEBUG: no more enemies to chain to!");
                 base.onDeath();
                 return;
             }
@@ -40,13 +40,13 @@ public class ChainLightning : StatusEffect
             { // Top enemy. Chain down.
                 nextTarget = Battlefield.EnemySide[index+1];
                 targetIndex = index+1;
-                Console.WriteLine("DEBUG: only option is to chain down.");
+                // Console.WriteLine("DEBUG: only option is to chain down.");
             }
             else if(index == Battlefield.EnemySide.Count - 1)
             { // Bottom enemy. Chain up.
                 nextTarget = Battlefield.EnemySide[index-1];
                 targetIndex = index-1;
-                Console.WriteLine("DEBUG: only option is to chain up.");
+                // Console.WriteLine("DEBUG: only option is to chain up.");
             }
             else
             { // Somewhere in the middle. Chain up or down randomly.
@@ -71,42 +71,41 @@ public class ChainLightning : StatusEffect
                     { // Chain down
                         nextTarget = enemyBelow;
                         targetIndex = index+1;
-                        Console.WriteLine("DEBUG: chained down randomly.");
+                        // Console.WriteLine("DEBUG: chained down randomly.");
                     }
                     else
                     { // Chain up
                         nextTarget = enemyAbove;
                         targetIndex = index-1;
-                        Console.WriteLine("DEBUG: chained up randomly.");
+                        // Console.WriteLine("DEBUG: chained up randomly.");
                     }
                 }
                 else if(canChainDown)
                 { // Can only chain down.
                     nextTarget = enemyBelow;
                     targetIndex = index+1;
-                    Console.WriteLine("DEBUG: chained down.");
+                    // Console.WriteLine("DEBUG: chained down.");
                 }
                 else if(canChainUp)
                 { // Can only chain up.
                     nextTarget = enemyAbove;
                     targetIndex = index-1;
-                    Console.WriteLine("DEBUG: chained up.");
+                    // Console.WriteLine("DEBUG: chained up.");
                 }
                 else
                 {
-                    Console.WriteLine("DEBUG: no more enemies to chain to!");
+                    // Console.WriteLine("DEBUG: no more enemies to chain to!");
                     base.onDeath();
                     return;
                 }
             }
-            Console.WriteLine("DEBUG: chaining to "+nextTarget.name+", index="+targetIndex);
         }
         else // owner is non-hostile.
         {
             // Check for allies:
             if(Battlefield.PlayerSide.Count < 2)
             {
-                Console.WriteLine("DEBUG: no more allies to chain to!");
+                // Console.WriteLine("DEBUG: no more allies to chain to!");
                 base.onDeath();
                 return;
             }
@@ -115,13 +114,13 @@ public class ChainLightning : StatusEffect
             { // Top ally. Chain down.
                 nextTarget = Battlefield.PlayerSide[index+1];
                 targetIndex = index+1;
-                Console.WriteLine("DEBUG: only option is to chain down.");
+                // Console.WriteLine("DEBUG: only option is to chain down.");
             }
             else if(index == Battlefield.PlayerSide.Count - 1)
             { // Bottom ally. Chain up.
                 nextTarget = Battlefield.PlayerSide[index-1];
                 targetIndex = index-1;
-                Console.WriteLine("DEBUG: only option is to chain up.");
+                // Console.WriteLine("DEBUG: only option is to chain up.");
             }
             else
             { // Somewhere in the middle. 
@@ -146,56 +145,56 @@ public class ChainLightning : StatusEffect
                     { // Chain down
                         nextTarget = enemyBelow;
                         targetIndex = index+1;
-                        Console.WriteLine("DEBUG: chained down randomly.");
+                        // Console.WriteLine("DEBUG: chained down randomly.");
                     }
                     else
                     { // Chain up
                         nextTarget = enemyAbove;
                         targetIndex = index-1;
-                        Console.WriteLine("DEBUG: chained up randomly.");
+                        // Console.WriteLine("DEBUG: chained up randomly.");
                     }
                 }
                 else if(canChainDown)
                 { // Can only chain down.
                     nextTarget = enemyBelow;
                     targetIndex = index+1;
-                    Console.WriteLine("DEBUG: chained down.");
+                    // Console.WriteLine("DEBUG: chained down.");
                 }
                 else if(canChainUp)
                 { // Can only chain up.
                     nextTarget = enemyAbove;
                     targetIndex = index-1;
-                    Console.WriteLine("DEBUG: chained up.");
+                    // Console.WriteLine("DEBUG: chained up.");
                 }
                 else
                 {
-                    Console.WriteLine("DEBUG: no more allies to chain to!");
+                    // Console.WriteLine("DEBUG: no more allies to chain to!");
                     base.onDeath();
                     return;
                 }
             }
-            Console.WriteLine("DEBUG: chaining to "+nextTarget.name+", index="+targetIndex);
         }
         if (nextTarget == null)
         {
-            Console.WriteLine("DEBUG: no more allies to chain to!");
+            // Console.WriteLine("DEBUG: no more allies to chain to!");
             base.onDeath();
             return;
         }
         if(nextTarget.HasStatusEffect("Chain Lightning"))
         {
-            Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they have already been targeted by Lightning during this attack!");
+            // Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they have already been targeted by Lightning during this attack!");
             base.onDeath();
             return;
         }
         if(!nextTarget.isAlive() || Battlefield.DyingEntities.Contains(nextTarget))
         {
-            Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they are already dead or inanimate!");
+            // Console.WriteLine("DEBUG: cannot chain to "+nextTarget.name+"; they are already dead or inanimate!");
             base.onDeath();
             return;
         }
         // Owners current HP will be the overkill damage.
         this.lightningInstance.properties.damage = -1*owner.currentHP;
+        Console.WriteLine("Lightning chains to "+nextTarget.name+", index="+targetIndex);
         this.lightningInstance.useOnTarget(nextTarget); // Currently modifiers are not chained.
         base.onDeath();
     }
@@ -203,7 +202,7 @@ public class ChainLightning : StatusEffect
     public override void onActionResolved(Action actionUsed)
     {
         // Remove this effect, regardless of what action was used or what the result was
-        Console.WriteLine("DEBUG: onActionResolved in chain lightning");
+        // Console.WriteLine("DEBUG: onActionResolved in chain lightning");
         this.Decrease(1);        
     }
 
