@@ -53,7 +53,7 @@
 	{
 		"Name": "Healer",
 		"Description": "Restores HP and rests well",
-		"HP": 10,
+		"HP": 9,
 		"Level":1,
 		"PersonalCard": "Basic Rest",
 		"ActionList": [

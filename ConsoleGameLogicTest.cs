@@ -43,6 +43,9 @@ void commandLoop() {
             case "zone":
                 zoneSelection();
                 break;
+            case "preview":
+                previewCombat();
+                break;
             case "party":
                 getPartyInfo(); // Also shows the bench
                 break;
@@ -194,7 +197,8 @@ void printHelp() {
     }
     else {
         Console.WriteLine("depart -- sets off with the currently selected party");
-        Console.WriteLine("zone -- selects the zone to travel to");       
+        Console.WriteLine("zone -- selects the zone to travel to");
+        Console.WriteLine("preview -- preview the upcoming combat");
         Console.WriteLine("deck -- prints out your current deck");
         Console.WriteLine("collection -- prints out your entire card collection");
         Console.WriteLine("edit -- enter the deck editor");
@@ -236,8 +240,7 @@ void tutorial()
         Console.WriteLine("\nInvalid command -- already in a run");
         return;
     }
-    Console.WriteLine("\n\tStarting new Tutorial run...");
-    CurrentRun.InARun = true;
+    Console.WriteLine("\n\tStarting tutorial...");
     setDefaultParty();
 }
 
@@ -246,20 +249,25 @@ void startRun() {
         Console.WriteLine("\nInvalid command -- already in a run");
         return;
     }
-    Console.WriteLine("\n\tStarting new run...");
-    CurrentRun.InARun = true;
+    Console.WriteLine("\n\tSetting up new run...");
     printStartingPartyMessage();
 }
 
 // Skips the party selection process to start the run immediately
 void setDefaultParty()
 {
+    if(CurrentRun.InARun)
+    {
+        Console.WriteLine("Can no longer use this command. Already in a run!");
+        return;
+    }
     PlayerCharacter p1 = new PlayerCharacter("Knight");
     CurrentRun.Party.Add(p1);
     PlayerCharacter p2 = new PlayerCharacter("Swordsman");
     CurrentRun.Party.Add(p2);
     PlayerCharacter p3 = new PlayerCharacter("Rogue");
     CurrentRun.Party.Add(p3);
+    Console.WriteLine("\n\tUsing default party setup.");
     zoneSelection();
     depart();
 }
@@ -277,8 +285,9 @@ void depart() {
         return;
     }
     Console.WriteLine("\n\tAnd we're off! Generating zone...");
+    CurrentRun.InARun = true;
     CurrentRun.SetZone(nextZoneID);
-    CurrentRun.ZoneProgress = 9; // Change this to debug fights
+    CurrentRun.ZoneProgress = 1; // Change this to debug fights
     CurrentRun.GenerateNextCombat();
 }
 
@@ -286,6 +295,11 @@ void depart() {
 // Or, allow them to choose between a couple of combat encounters, if they just came from an Encounter.
 // If they have already been to an Encounter and selected their next combat, enter combat.
 void nextNode(){
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     if(CurrentRun.InCombat) {
         Console.WriteLine("ERROR: must complete combat to proceed!");
         return;
@@ -322,6 +336,35 @@ void zoneSelection() {
     nextZoneID = ZoneID.ZONE1;
 }
 
+// Displays details about the upcoming combat, if there is one selected.
+void previewCombat()
+{
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot preview next combat while in a fight.");
+        return;
+    }
+    //printSeparator();
+    if(CurrentRun.NextCombatEncounter == null)
+    {
+        Console.WriteLine("Next Battle: None");
+        return;
+    }
+    // At this point, we have assured that the next combat encounter has been selected.
+    Console.WriteLine("Next Battle: "+CurrentRun.NextCombatEncounter);
+    // Now print each combatant, in detail:
+    foreach(Entity enemy in CurrentRun.NextCombatEncounter.EnemyTroupe)
+    {
+        Console.WriteLine(enemy);
+    }
+    //Console.WriteLine("");
+}
+
 void printStartingPartyMessage() {
     if(CurrentRun.Party.Count < CurrentRun.PartySize) {
         foreach(string line in DataRegistry.Messages.characterSelectMessage) {
@@ -340,6 +383,11 @@ void printStartingPartyMessage() {
 }
  
 void printStarterCharacterInfo(string characterName) {
+    if (CurrentRun.InARun)
+    {
+        Console.WriteLine("\nInvalid command -- already in a run");
+        return;
+    }
     PlayerCharacter newStarterCharacter = new PlayerCharacter(characterName.ToLower().Trim());
     Console.WriteLine(newStarterCharacter.name+" - "+newStarterCharacter.description);
     Console.WriteLine("HP: "+newStarterCharacter.maxHP);
@@ -376,6 +424,11 @@ void printStarterCharacterInfo(string characterName) {
 }
 
 void getRunInfo() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Console.WriteLine("Current Run info:");
     Console.WriteLine("Lives="+CurrentRun.Lives);
     Console.WriteLine("Money="+CurrentRun.Money);
@@ -393,6 +446,11 @@ void getRunInfo() {
 }
 
 void printMasterDeck() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Console.WriteLine("Master Deck:");
     if(CurrentRun.MasterDeck.Count == 0) {
         Console.WriteLine("\tYour deck is empty.");
@@ -404,6 +462,11 @@ void printMasterDeck() {
 }
 
 void printCardCollection() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Console.WriteLine("Card Collection:");
     if(CurrentRun.CardCollection.Count == 0) {
         Console.WriteLine("\tYour card collection is empty.");
@@ -417,6 +480,11 @@ void printCardCollection() {
 // Displays the master deck and collection side by side.
 // Shows a number next to each card to use as its ID for moving it to/from the master deck.
 void printDeckEditor(){
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     string deckHeader = "Master Deck (minimum: "+CurrentRun.MinimumDeckSize+")";
     string collectionHeader = "Card Collection";
     string headerString = String.Format("{0,24}\t|\t{1,32}", deckHeader, collectionHeader);
@@ -438,7 +506,12 @@ void printDeckEditor(){
     }
 }
 
-void getPartyInfo() {    
+void getPartyInfo() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     if(CurrentRun.Party.Count > 0){
         Console.WriteLine("Current Party info:\n");
         foreach(PlayerCharacter character in CurrentRun.Party) {
@@ -458,6 +531,11 @@ void getPartyInfo() {
 }
 
 void printCharacterInfoFromNameOrIndex(string heroNameOrIndex) {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Entity? hero = parseHeroFromNameOrIndex(heroNameOrIndex);
     if(hero != null)
     {
@@ -498,6 +576,11 @@ void printCharacterInfo(Entity character) {
 }
 
 void printEnemyInfoFromNameOrIndex(string enemyNameOrIndex) {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Entity? enemy = parseEnemyFromNameOrIndex(enemyNameOrIndex);
     if(enemy != null)
     {
@@ -535,6 +618,11 @@ void printEnemyInfo(Entity enemy) {
 }
 
 void printCombatSituation() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Entity? duelingEnemy = null;
     printSeparator();
     if(!CurrentRun.InCombat || Battlefield.CurrentEncounter == null) {
@@ -651,6 +739,16 @@ void printCombatSituation() {
 
 string formatEntityInCombat(Entity ent)
 {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return "error";
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return "error";
+    }
     string formattedString;
     if (ent.isInanimate)
     {   // If the entity is just an enviroment, do not display their HP:
@@ -695,6 +793,16 @@ void endPlayerTurn() {
 }
 
 void printHand() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return;
+    }
     if(CardManager.Hand.Count < 1) {
         Console.WriteLine("Hand is empty.");
     }
@@ -706,6 +814,16 @@ void printHand() {
 }
 
 void printDrawPile() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return;
+    }
     if(CardManager.DrawPile.Count < 1) {
         Console.WriteLine("Draw Pile is empty.");
     }
@@ -720,6 +838,16 @@ void printDrawPile() {
 }
 
 void printDiscardPile() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return;
+    }
     if(CardManager.DiscardPile.Count < 1) {
         Console.WriteLine("Discard Pile is empty.");
     }
@@ -731,6 +859,11 @@ void printDiscardPile() {
 }
 
 void printInventory() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     Console.WriteLine("Inventory ("+CurrentRun.Inventory.Count+" items):");
     foreach(Item item in CurrentRun.Inventory) {
         Console.WriteLine("\t* ["+item.type+"]\t"+item.ToString());
@@ -741,6 +874,16 @@ void printInventory() {
 // Need to parse the second element to determine who is using the card action.
 // Optional third argument, the target, is more complicated.
 void playCard(string cmd) {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return;
+    }
     if(cmd.ToLower().Trim().Split().Length < 2) {
         Console.WriteLine("ERROR: You must include the name or index of the hero who will use this action as an argument.");
         Console.WriteLine("Example:    > 2 fighter pengoon");
@@ -848,6 +991,16 @@ void playCard(string cmd) {
 // We expect that nameOrIndex has already been sanitzed before being passed in.
 Entity? parseHeroFromNameOrIndex(string nameOrIndex)
 {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return null;
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return null;
+    }
     // First, try to parse an integer from the nameOrIndex argument:
     if(int.TryParse(nameOrIndex, out int targetIndex))
     {
@@ -878,7 +1031,17 @@ Entity? parseHeroFromNameOrIndex(string nameOrIndex)
 // We expect that nameOrIndex has already been sanitized before being passed in.
 Entity? parseEnemyFromNameOrIndex(string nameOrIndex)
 {
-     // Looking at enemy list
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return null;
+    }
+    if(!CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return null;
+    }
+    // Looking at enemy list
     // First, try to parse an integer from the nameOrIndex argument:
     if(int.TryParse(nameOrIndex, out int targetIndex))
     {
@@ -962,13 +1125,18 @@ void unequipItem(string itemName, string heroName) {
 
 void attachModifier(string modifierName, string actionCardName)
 {
-    Modifier? modifierToAttach = null;
-    ActionCard? cardToModify = null;
-    if (CurrentRun.InCombat)
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(CurrentRun.InCombat)
     {
         Console.WriteLine("Cannot attach modifiers during combat!");
         return;
     }
+    Modifier? modifierToAttach = null;
+    ActionCard? cardToModify = null;
     // First find the modifier in the inventory:
     foreach (Modifier mod in CurrentRun.Inventory.OfType<Modifier>())
     {
@@ -1022,6 +1190,11 @@ void attachModifier(string modifierName, string actionCardName)
 
 // Enters the collection, where the player can edit their deck
 void editMasterDeck() {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
     if(CurrentRun.InCombat) {
         Console.WriteLine("Cannot edit deck during combat!");
         return;
@@ -1099,6 +1272,16 @@ void editMasterDeck() {
 // Used to move a hero either in or out of the party/bench.
 void moveHero(string heroName, string benchOrParty)
 {
+    if(!CurrentRun.InARun)
+    {
+        Console.WriteLine("Cannot use this command yet. Start a run first!");
+        return;
+    }
+    if(CurrentRun.InCombat)
+    {
+        Console.WriteLine("Cannot use this command during combat!");
+        return;
+    }
     if(benchOrParty.Trim().ToLower() == "bench")
     {
         foreach(PlayerCharacter hero in CurrentRun.Party) {

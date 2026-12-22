@@ -17,8 +17,16 @@ public class Grasp : Action {
     }
 
     public override bool useOnTarget(Entity? target) {
-        // Apply the Stun status effect
-        target!.AddStatusEffect(new Stun(magicNumber, target));
+        // Apply the Stun status effect, but only if the target is not stunned:
+        if(target == null)
+        {
+            Console.WriteLine("ERROR: null target for "+name);
+            return false;
+        }
+        if(!target.HasStatusEffect("Stun"))
+        {
+            target.AddStatusEffect(new Stun(magicNumber, target));    
+        }        
         return true;
     }
 }

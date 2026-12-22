@@ -336,7 +336,10 @@ public static class CurrentRun
         {
             minMoneyReward += 40;
             maxMoneyReward += 60;
-            NextCombatReward.itemRewards.Add(new AscensionBook1());
+            // Don't add ascension book to inventory; just use it immediately.
+            //NextCombatReward.itemRewards.Add(new AscensionBook1());
+            AscensionBook1 levelUpBook = new AscensionBook1();
+            levelUpBook.use();
         }
         else // Normal combat. // Prompt for card draft
         {
@@ -619,7 +622,7 @@ public static class CurrentRun
                 nextEncounterOptions = GetRandomCombatEncounters(CurrentZone.BossEncounters, 3);
                 break;
             default:
-                Console.WriteLine("ERROR: invalid zone progress while generating next combats");
+                Console.WriteLine("ERROR: invalid zone progress ("+ZoneProgress+") while generating next combats");
                 return;
         }
         if (nextEncounterOptions == null || nextEncounterOptions.Count == 0)
@@ -914,6 +917,11 @@ public static class CurrentRun
     // Uses an item. Works in combat as well.
     public static void useItem(string itemName)
     {
+        if(!CurrentRun.InARun)
+        {
+            Console.WriteLine("Cannot use this command yet. Start a run first!");
+            return;
+        }
         // Find the item:
         foreach (Item item in Inventory)
         {

@@ -288,8 +288,8 @@ public class ActionCard
             name = originalName;
         }
         else
-        {
-            name = modifier.name + " " + originalName;
+        { // Also remove "basic" from the title. Ex: "Basic Strike" becomes "Sharp Strike"
+            name = modifier.name + " " + originalName.Replace("Basic ", "");
         }   
     }
 
