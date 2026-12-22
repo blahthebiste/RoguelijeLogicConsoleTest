@@ -6,7 +6,6 @@ public class HeartCrystal : EquipmentItem {
         this.name = "Heart Crystal";
         this.description = "+1 Regen.";
         this.slot = ActionType.ANY;
-        this.price = 65;
         this.tier = 1;
     }
 

@@ -5,7 +5,6 @@ public class LeatherBoots : EquipmentItem {
         this.name = "Leather Boots";
         this.description = "Your Skill action draws a card.";
         this.slot = ActionType.SKILL;
-        this.price = 65;
         this.tier = 1;
     }
 

@@ -6,7 +6,6 @@ public class Battleaxe : EquipmentItem {
         this.name = "Battleaxe";
         this.description = "Your Attack action also hits the enemy below.";
         this.slot = ActionType.ATTACK;
-        this.price = 130;
         this.tier = 2;
     }
 

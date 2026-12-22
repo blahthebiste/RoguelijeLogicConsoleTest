@@ -7,7 +7,6 @@ public class Pavise : EquipmentItem {
         this.name = "Pavise";
         this.description = "When you use your Defend action, deal 2 damage to a random enemy.";
         this.slot = ActionType.DEFEND;
-        this.price = 65;
         this.tier = 1;
     }
 

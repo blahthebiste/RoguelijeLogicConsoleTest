@@ -73,7 +73,7 @@ public class Shop : Encounter {
             // Display items
             foreach(EquipmentItem item in offeredItems) {
                 itemCount++;
-                Console.WriteLine("\t[Item "+itemCount+"] "+"($"+item.price+") "+item.ToString()+"\n");
+                Console.WriteLine("\t[Item "+itemCount+"] "+"($"+ItemPriceList[itemCount-1]+") "+item.ToString()+"\n");
                 ShopOffers.Add(itemCount, item);
             }
             
@@ -112,7 +112,7 @@ public class Shop : Encounter {
                     if(chosenOffer is EquipmentItem) {
                         EquipmentItem chosenItem = (EquipmentItem)chosenOffer;
                         while(true) {
-                            Console.WriteLine("Would you like to purchase "+chosenItem.name+" for "+chosenItem.price+"? [Y/N]\n");
+                            Console.WriteLine("Would you like to purchase "+chosenItem.name+" for "+ItemPriceList[itemSelection-1]+"? [Y/N]\n");
                             Console.Write("\n> ");
                             string? cmd2 = Console.ReadLine();
                             if(cmd2 == null) continue;
@@ -120,13 +120,13 @@ public class Shop : Encounter {
                                 break;
                             }
                             if(cmd2.ToLower().Trim() == "y" || cmd2.ToLower().Trim() == "yes") {
-                                if(CurrentRun.Money < chosenItem.price) {
+                                if(CurrentRun.Money < ItemPriceList[itemSelection-1]) {
                                     Console.WriteLine("You cannot afford that!");
                                     break;    
                                 }
                                 
                                 CurrentRun.Inventory.Add(chosenItem);
-                                CurrentRun.Money -= (int)chosenItem.price!;
+                                CurrentRun.Money -= (int)ItemPriceList[itemSelection-1]!;
                                 Console.WriteLine("Got "+chosenItem.name);
                                 offeredItems.Remove(chosenItem);
                                 break;

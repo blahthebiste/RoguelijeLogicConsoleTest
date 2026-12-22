@@ -9,7 +9,6 @@ public class Rope : EquipmentItem {
         this.name = "Rope";
         this.description = "Gain the '" + climbInstance + "' action.";
         this.slot = ActionType.SKILL;
-        this.price = 65;
         this.tier = 1;
     }
 

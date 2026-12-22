@@ -9,7 +9,6 @@ public class IceWand : EquipmentItem {
         this.name = "Ice Wand";
         this.description = "Replace your Spell action with '" + iceWallInstance + "'.";
         this.slot = ActionType.SPELL;
-        this.price = 65;
         this.tier = 1;
     }
 

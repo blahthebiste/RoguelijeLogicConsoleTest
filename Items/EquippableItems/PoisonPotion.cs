@@ -9,7 +9,6 @@ public class PoisonPotion : EquipmentItem {
         this.name = "Poison Potion";
         this.description = "Gain the '" + usePoisonPotionInstance + "' action.";
         this.slot = ActionType.ANY;
-        this.price = 65;
         this.tier = 1;
     }
 

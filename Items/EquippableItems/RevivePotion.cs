@@ -9,7 +9,6 @@ public class RevivePotion : EquipmentItem {
         this.name = "Revive Potion";
         this.description = "Gain the '" + useRevivePotionInstance + "' action.";
         this.slot = ActionType.ANY;
-        this.price = 130;
         this.tier = 2;
     }
 

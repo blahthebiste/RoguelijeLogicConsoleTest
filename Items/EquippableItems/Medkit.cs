@@ -9,7 +9,6 @@ public class Medkit : EquipmentItem {
         this.name = "Medkit";
         this.description = "Replace your Rest action with '" + tendInstance + "'.";
         this.slot = ActionType.REST;
-        this.price = 65;
         this.tier = 1;
     }
 

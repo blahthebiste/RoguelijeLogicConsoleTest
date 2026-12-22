@@ -6,7 +6,6 @@ public class Dreamcatcher : EquipmentItem {
         this.name = "Dreamcatcher";
         this.description = "Your Rest action also removes all debuffs.";
         this.slot = ActionType.REST;
-        this.price = 65;
         this.tier = 1;
     }
 

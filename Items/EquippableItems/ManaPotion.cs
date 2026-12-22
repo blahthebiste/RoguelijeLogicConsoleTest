@@ -9,7 +9,6 @@ public class ManaPotion : EquipmentItem {
         this.name = "Mana Potion";
         this.description = "Gain the '" + useManaPotionInstance + "' action.";
         this.slot = ActionType.ANY;
-        this.price = 65;
         this.tier = 1;
     }
 

@@ -6,7 +6,6 @@ public class Robes : EquipmentItem {
         this.name = "Robes";
         this.description = "+1 Spell Power.";
         this.slot = ActionType.SPELL;
-        this.price = 65;
         this.tier = 1;
     }
 

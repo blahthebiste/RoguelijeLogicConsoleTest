@@ -9,7 +9,6 @@ public class ResurrectionStone : EquipmentItem {
         this.name = "Resurrection Stone";
         this.description = "Replace your Rest action with '" + resurrectInstance + "'.";
         this.slot = ActionType.REST;
-        this.price = 260;
         this.tier = 3;
     }
 

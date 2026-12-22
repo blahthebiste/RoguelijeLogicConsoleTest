@@ -8,7 +8,6 @@ public class Tomahawk : EquipmentItem {
         this.name = "Tomahawk";
         this.description = "The first time you use your Skill action, deal 3 damage to a random enemy.";
         this.slot = ActionType.SKILL;
-        this.price = 65;
         used = false;
         this.tier = 1;
     }

@@ -6,7 +6,6 @@ public class WhiteFlag : EquipmentItem {
         this.name = "White Flag";
         this.description = "Your Rest action also gains 1 Piety.";
         this.slot = ActionType.REST;
-        this.price = 130;
         this.tier = 2;
     }
 

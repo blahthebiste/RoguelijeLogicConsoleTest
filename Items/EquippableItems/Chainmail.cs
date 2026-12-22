@@ -6,7 +6,6 @@ public class Chainmail : EquipmentItem {
         this.name = "Chainmail";
         this.description = "+3 max HP.";
         this.slot = ActionType.ANY;
-        this.price = 65;
         this.tier = 1;
     }
 

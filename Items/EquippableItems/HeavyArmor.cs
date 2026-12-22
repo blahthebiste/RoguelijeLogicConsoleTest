@@ -6,7 +6,6 @@ public class HeavyArmor : EquipmentItem {
         this.name = "Heavy Armor";
         this.description = "+12 max HP. Cannot dodge.";
         this.slot = ActionType.ANY;
-        this.price = 260;
         this.tier = 3;
     }
 

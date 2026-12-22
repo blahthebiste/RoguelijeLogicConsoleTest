@@ -6,7 +6,6 @@ public class IronHelm : EquipmentItem {
         this.name = "Iron Helm";
         this.description = "+1 Toughness.";
         this.slot = ActionType.ANY;
-        this.price = 65;
         this.tier = 1;
     }
 

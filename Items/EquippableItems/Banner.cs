@@ -7,7 +7,6 @@ public class Banner : EquipmentItem {
         this.name = "Banner";
         this.description = "Your Defend action also performs Taunt.";
         this.slot = ActionType.DEFEND;
-        this.price = 130;
         this.tauntInstance = new Taunt();
         this.tier = 2;
     }

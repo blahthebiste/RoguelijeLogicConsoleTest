@@ -6,7 +6,6 @@ public class TowerShield : EquipmentItem {
         this.name = "Tower Shield";
         this.description = "Start combat with Perma-Block equal to the Block of your Defend action.";
         this.slot = ActionType.DEFEND;
-        this.price = 65;
         this.tier = 1;
     }
 

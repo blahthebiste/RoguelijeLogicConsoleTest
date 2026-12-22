@@ -9,7 +9,6 @@ public class ElderWand : EquipmentItem {
         this.name = "Elder Wand";
         this.description = "Replace your Spell action with '" + killingwordInstance + "'.";
         this.slot = ActionType.SPELL;
-        this.price = 260;
         this.tier = 3;
     }
 

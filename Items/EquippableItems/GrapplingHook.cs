@@ -9,7 +9,6 @@ public class GrapplingHook : EquipmentItem {
         this.name = "Grappling Hook";
         this.description = "Gain the '" + hookInstance + "' action.";
         this.slot = ActionType.SKILL;
-        this.price = 130;
         this.tier = 2;
     }
 

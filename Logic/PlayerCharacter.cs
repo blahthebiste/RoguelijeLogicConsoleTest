@@ -82,9 +82,9 @@ public class PlayerCharacter : Entity {
         }
         // At this point, there must be more than 1 valid action. Ask the player which one to use.
         while(true) {
-            Console.WriteLine("Which action to use? (or 'skip' to skip using the action)");
+            Console.WriteLine("\nWhich action to use? (or 'skip' to skip using the action)");
             for(int i = 1; i <= validActions.Count; i++){
-                Console.WriteLine("["+i+"] "+validActions[i-1].ToString());                  
+                Console.WriteLine("\t["+i+"] "+validActions[i-1].ToString());                  
             }
             Console.Write("\n> ");
             string? feedback = Console.ReadLine();

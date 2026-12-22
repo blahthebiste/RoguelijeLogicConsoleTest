@@ -12,7 +12,6 @@ public class Longbow : EquipmentItem {
         this.name = "Longbow";
         this.description = "Replace your skill action with '" + shootInstance + "'. If the action was already Shoot, it becomes Snipe.";
         this.slot = ActionType.SKILL;
-        this.price = 65;
         this.tier = 1;
     }
 

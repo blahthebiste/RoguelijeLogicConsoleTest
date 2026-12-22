@@ -6,7 +6,6 @@ public class Campfire : EquipmentItem {
         this.name = "Campfire";
         this.description = "Your Rest action causes all allies to rest.";
         this.slot = ActionType.REST;
-        this.price = 65;
         this.tier = 1;
     }
 

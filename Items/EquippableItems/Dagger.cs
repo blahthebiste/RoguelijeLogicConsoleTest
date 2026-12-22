@@ -9,7 +9,6 @@ public class Dagger : EquipmentItem {
         this.name = "Dagger";
         this.description = "Replace your Defend action with '" + stabInstance + "'.";
         this.slot = ActionType.DEFEND;
-        this.price = 65;
         this.tier = 1;
     }
 

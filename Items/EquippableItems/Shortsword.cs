@@ -12,7 +12,6 @@ public class Shortsword : EquipmentItem {
         this.name = "Shortsword";
         this.description = "Replace your attack action with '" + strikeInstance + "'. If the action was already Strike, it becomes Twin Slash.";
         this.slot = ActionType.ATTACK;
-        this.price = 65;
         this.tier = 1;
     }
 

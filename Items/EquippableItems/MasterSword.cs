@@ -15,7 +15,6 @@ public class MasterSword : EquipmentItem {
         this.name = "Master Sword";
         this.description = "Gain the " + cleaveInstance.name + ", " + twinslashInstance.name + ", and " + counterInstance.name + " actions.";
         this.slot = ActionType.ATTACK;
-        this.price = 260;
         this.tier = 3;
     }
 

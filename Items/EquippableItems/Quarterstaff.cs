@@ -9,7 +9,6 @@ public class Quarterstaff : EquipmentItem {
         this.name = "Quarterstaff";
         this.description = "Gain the '" + parryInstance + "' action.";
         this.slot = ActionType.ATTACK;
-        this.price = 65;
         this.tier = 1;
     }
 

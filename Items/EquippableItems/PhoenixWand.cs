@@ -9,7 +9,6 @@ public class PhoenixWand : EquipmentItem {
         this.name = "Phoenix Wand";
         this.description = "Replace your Spell action with '" + livingFlameInstance + "'.";
         this.slot = ActionType.SPELL;
-        this.price = 130;
         this.tier = 2;
     }
 
