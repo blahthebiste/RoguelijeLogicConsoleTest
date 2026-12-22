@@ -3,7 +3,7 @@ public class Corruption : Action {
     public Corruption() {
         this.name = "Corruption";
         this.actionType = ActionType.SPELL;
-        this.magicNumber = 20;
+        this.magicNumber = 25;
         this.hasLimitedUses = true;
         this.uses = 3;
         this.maxUses = this.uses;

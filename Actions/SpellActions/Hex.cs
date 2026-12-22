@@ -5,7 +5,7 @@ public class Hex : Action {
         this.actionType = ActionType.SPELL;
         this.magicNumber = 6;
         this.hasLimitedUses = true;
-        this.uses = 1;
+        this.uses = 3;
         this.maxUses = this.uses;
         this.targetting = TargetCategory.SINGLE_ENEMY;
         this.description = "Apply "+magicNumber+" Curse.";

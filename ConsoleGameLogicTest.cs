@@ -261,11 +261,11 @@ void setDefaultParty()
         Console.WriteLine("Can no longer use this command. Already in a run!");
         return;
     }
-    PlayerCharacter p1 = new PlayerCharacter("Knight");
+    PlayerCharacter p1 = new PlayerCharacter("Fighter");
     CurrentRun.Party.Add(p1);
-    PlayerCharacter p2 = new PlayerCharacter("Swordsman");
+    PlayerCharacter p2 = new PlayerCharacter("Healer");
     CurrentRun.Party.Add(p2);
-    PlayerCharacter p3 = new PlayerCharacter("Rogue");
+    PlayerCharacter p3 = new PlayerCharacter("Thief");
     CurrentRun.Party.Add(p3);
     Console.WriteLine("\n\tUsing default party setup.");
     zoneSelection();

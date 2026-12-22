@@ -748,6 +748,7 @@ public class Action : Events {
 		"Living Flame",
 		"Mirror Force",
 		"Purify",
+		"Rain of Arrows",
 		"Repel",
 		"Restore",
 		"Zap"
@@ -777,7 +778,6 @@ public class Action : Events {
 	public static List<string> SkillsWithDamage = 
 	[
 		"Loose",
-		"Rain of Arrows",
 		"Shoot",
 		"Snipe"
 	];

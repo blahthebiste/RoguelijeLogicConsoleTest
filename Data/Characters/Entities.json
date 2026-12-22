@@ -107,19 +107,20 @@
 		"ActionList": [
 			"Rattified",
 			"Bite",
-			"Block",
+			"Taunt",
 			"Grow"
 		]
 	},
 	{
 		"Name": "Hench-Rat",
 		"Description": "\"Let's see what kind of trouble we can get ourselves into!\"",
-		"HP": 7,
+		"HP": 5,
 		"ActionList": [
-			"Connive",
+			"Unpredictable",
 			"Skitter",
 			"Gnaw",
-			"RatKing"
+			"RatKing",
+			"RandomStartingAction"
 		]
 	},
 	{
@@ -276,17 +277,17 @@
 		"Description": "Every step shakes the ground. Every breath freezes the air.",
 		"HP":150,
 		"ActionList": [
-			"TakeFlight",
-			"GatherBreath",
 			"FrostBreath",
+			"TakeFlight",
 			"Dive",
-			"Jaws"
+			"Jaws",
+			"GatherBreath"
 		]
 	},
 	{
 		"Name": "Sword in the Stone",
 		"Description": "Even the monstrous Winter King could not wrench it free.",
-		"HP":0,
+		"HP":5,
 		"ActionList": [
 			"MadeOfStone",
 			"SkillImmune",

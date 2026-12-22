@@ -6,7 +6,8 @@ public class GatherBreath : Action
         this.name = "Gather Breath";
         this.actionType = ActionType.REST;
         this.targetting = TargetCategory.SELF;
-        this.description = "Regain all Spell uses.";
+        this.magicNumber = 1;
+        this.description = "Regain all Spell uses. Next Spell deals double damage/block/healing.";
     }
 
     public override bool useOnce()
@@ -25,6 +26,8 @@ public class GatherBreath : Action
                 action.uses = action.maxUses;
             }
         }
+        // Apply Surging status effect
+        this.owner.AddStatusEffect(new Surging(magicNumber, this.owner));
         return true;
     }
     

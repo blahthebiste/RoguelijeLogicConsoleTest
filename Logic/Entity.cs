@@ -309,11 +309,7 @@ public class Entity : Events
                 return;
             }
             // That action could not find a valid target. Move onto the next.
-            nextActionIndex++;
-            if (nextActionIndex >= ActionListMinusPassives.Count)
-            {
-                nextActionIndex = 0;
-            }
+            decideNextActionIndex();
         }
         // Every non-passive action was unable to find a valid target. SKip turn
     }
@@ -337,11 +333,7 @@ public class Entity : Events
 		}
         nextAction.use(nextTarget, null); // Null modifier, entities outside of player control don't use cards
         Battlefield.TriggerOnActionResolved(getNextAction()); // Post-Resolve events for AI actions
-        nextActionIndex++;
-        if (nextActionIndex >= ActionListMinusPassives.Count)
-        {
-            nextActionIndex = 0;
-        }
+        decideNextActionIndex();
         Thread.Sleep(500); // Add a delay when an entity finishes its turn.
     }
 
@@ -549,6 +541,55 @@ public class Entity : Events
             return idle;
         }
         return ActionListMinusPassives[nextActionIndex];
+    }
+
+    public void decideNextActionIndex()
+    {
+        if(HasPassive("Unpredictable"))
+        {
+            int numPossibleActions = 0;
+            Entity? chosenTarget = null;
+            // Filter out actions that cannot be used:
+            foreach (Action act in ActionListMinusPassives.ToList())
+            {
+                // Some actions do not require a target, but still need to be checked for usability:
+                if (!act.requiresTarget() && act.canUse(null))
+                {
+                    numPossibleActions++;
+                    continue;
+                }
+                // For actions that do require a target, validate that we can find a valid target:
+                if (!playerControlled)
+                {
+                    chosenTarget = chooseNextTarget(act);
+                    if (chosenTarget != null)
+                    {
+                        numPossibleActions++;
+                        continue;
+                    }
+                }
+                else
+                { // Player chooses target anyway.
+                    numPossibleActions++;
+                    continue;
+                }            
+                // That action could not find a valid target. Move onto the next.
+            }
+            if (numPossibleActions < 1) {
+                Console.WriteLine("Random Action selection could not find a valid action to use.");
+                return;
+            }
+            // Pick a random one:
+            nextActionIndex = CurrentRun.rng.Next(0,numPossibleActions);
+        }
+        else
+        { // Normal enemies simply go down the list to the next action
+            nextActionIndex++;
+            if (nextActionIndex >= ActionListMinusPassives.Count)
+            {
+                nextActionIndex = 0;
+            }
+        }
     }
 
     //===

@@ -379,6 +379,8 @@ public static class DataRegistry {
                     return new SkillImmune();
                 case "tough":
                     return new Tough();
+                case "unpredictable":
+                    return new Unpredictable();
                 case "warding":
                     return new Warding();
 

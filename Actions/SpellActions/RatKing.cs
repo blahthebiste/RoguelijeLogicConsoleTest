@@ -3,8 +3,8 @@ public class RatKing : Action {
     public RatKing() {
         this.name = "Rat-King";
         this.actionType = ActionType.SPELL;
-        this.magicNumber = 7;
-        this.magicNumber2 = 1;
+        this.magicNumber = 10;
+        this.magicNumber2 = 2;
         this.hasLimitedUses = true;
         this.uses = 1;
         this.maxUses = this.uses;
