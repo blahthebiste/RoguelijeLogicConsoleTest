@@ -5,7 +5,7 @@ public class DeadlyBrew : Action {
         this.actionType = ActionType.SPELL;
         this.magicNumber = 1;
         this.hasLimitedUses = true;
-        this.uses = 1;
+        this.uses = 2;
         this.maxUses = this.uses;
         this.targetting = TargetCategory.ALL_ENEMIES;
         this.description = "Apply "+magicNumber+" Poison to ALL enemies.";

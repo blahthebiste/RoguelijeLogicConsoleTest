@@ -5,7 +5,7 @@ public class ActNatural : Action {
         this.actionType = ActionType.ATTACK;
         this.damage = 0;
         this.targetting = TargetCategory.SINGLE_ENEMY;
-        this.description = "Deal "+damage+" damage. It seems like they are not actually trying to hurt you...";
+        this.description = "Deal "+damage+" damage. Are they even trying?";
     }
 
     public override bool useOnTarget(Entity? target) {

@@ -11,7 +11,7 @@ public class PredefinedActionCard : ActionCard
         return 1;
     }
 
-    // TODO Assuming the user is alive, that is
+
     public override bool CanBeUsedBy(Entity entityToUseAction)
     {
         if (!entityToUseAction.isAlive())
@@ -62,7 +62,7 @@ public class PredefinedActionCard : ActionCard
         BeforeUse(entityToUseAction, target, predefinedAction);
 
         // Step 5: actually use the action
-        if (predefinedAction.use(target, modifiers))
+        if (predefinedAction.use(entityToUseAction, target, modifiers))
         {
             // Action was used.
             CardManager.discardCard(this);

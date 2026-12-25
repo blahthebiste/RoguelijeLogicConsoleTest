@@ -270,6 +270,12 @@ public class Action : Events {
 		return anySuccess;
 	}
 
+	// Overload used by predefined actions. Defines a user before the action is used.
+	public bool use(Entity user, Entity? mainTarget, List<Modifier>? modifiers, bool free = false) {
+		owner = user;
+		return use(mainTarget, modifiers, free);
+	}
+
     // The meat and potatoes of the action.
     // Each action should override this, unless it is NONE type targetting.
 	// Modifier often null.

@@ -12,11 +12,13 @@ public class Dreamcatcher : EquipmentItem {
     // Triggers whenever the action that the item is equipped to is used
     public override Action onUseEquippedAction(Action actionBeingUsed) {
         if(this.getOwner() != null) {
+            List<StatusEffect> newEffectList = new List<StatusEffect>();
             foreach(StatusEffect eff in this.getOwner()!.EffectList) {
-                if(eff.isDebuff) {
-                    this.getOwner()!.EffectList.Remove(eff);
+                if(!eff.isDebuff) {
+                    newEffectList.Add(eff);
                 }
             }
+            this.getOwner()!.EffectList = newEffectList;
             Console.WriteLine("Dreamcatcher purged all debuffs!");
         }
         return actionBeingUsed;
