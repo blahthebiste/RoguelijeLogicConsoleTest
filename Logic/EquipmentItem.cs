@@ -6,7 +6,7 @@ public class EquipmentItem : Item {
 
     public bool temporary = false; // Temporary items are removed at the end of combat.
 
-    public int? price; // A baseline price the item is usually sold for at shops
+    public int? price; // A predefined price for shops to use, instead of generating a normal price. (Usually not needed.)
 
     public int tier;
     

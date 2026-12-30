@@ -30,18 +30,35 @@ public static class CurrentRun
     public static List<string> Tier3ItemPool;
 
     public static List<Encounter> EncounterPool; // Resets after each act
+    public static List<Encounter> ShopPool; // Contains all sorts of shops which take money.
 
     public static List<Modifier> ModifierPool;
 
     public static int NUMDRAFTABLEBASICCARDS = 10;
     public static int NUMDRAFTABLEDUALCARDS = 3;
-    public static int NUMDRAFTABLEMOVEMENTCARDS = 2;
+    public static int NUMDRAFTABLEMOVEMENTCARDS = 0; // For now 0, should be 2 once they get reworked
     public static int NUMDRAFTABLEULTIMATECARDS = 2;
     public static List<ActionCard> DraftableCardPool; // Pool of cards that the player can draft. Starts full of basic action cards.
     public static List<ActionCard> ComplexCardPool; // Pool of advanced cards that the player can eventually draft.
 
     public static CombatReward NextCombatReward = new CombatReward();
     public static CombatEncounter? NextCombatEncounter;
+
+    // Price ranges used by shops:
+    public static int minTier1ItemPrice = 50;
+    public static int maxTier1ItemPrice = 90;
+    public static int minTier2ItemPrice = 190;
+    public static int maxTier2ItemPrice = 250;
+    public static int minTier3ItemPrice = 360;
+    public static int maxTier3ItemPrice = 740;
+    public static int cardPrice;
+    public static int minBasicCardPrice = 1;
+    public static int minAdvancedCardPrice = 25;
+    public static int maxBasicCardPrice = 9;
+    public static int maxAdvancedCardPrice = 55;
+    public static int modifierPrice;
+    public static int minModifierPrice = 20;
+    public static int maxModifierPrice = 40;
     //===
     //===
     //===
@@ -96,11 +113,13 @@ public static class CurrentRun
         DraftableCardPool = new List<ActionCard>();
         ComplexCardPool = new List<ActionCard>();
         EncounterPool = new List<Encounter>();
+        ShopPool = new List<Encounter>();
         ModifierPool = new List<Modifier>();
         PopulateItemPools();
         PopulateDraftPool();
         PopulateComplexDraftPool();
         PopulateEncounterPool();
+        PopulateShopPool();
         PopulateModifierPool();
     }
     //===
@@ -422,7 +441,8 @@ public static class CurrentRun
         Console.WriteLine("Populated complex card pool.");
     }
 
-    // Add the given card to the player's card collection, and replace it in the pool with a complex action card. 
+    // Pulls the given card from the draft pool, adds it to the player's card collection,
+    // and replace it in the pool with a complex action card. 
     public static void DraftCard(ActionCard card)
     {
         if (!DraftableCardPool.Contains(card))
@@ -431,31 +451,49 @@ public static class CurrentRun
         }
         else
         {
-            CardCollection.Add(card);
-            Console.WriteLine("Added one '" + card.name + "' card to your collection.");
+            AddCardToCollection(card);
             DraftableCardPool.Remove(card); // Remove drafted card from pool
-            DraftableCardPool.Add(ComplexCardPool[0]); // Move complex card into draft pool
-            ComplexCardPool.RemoveAt(0);
-            // If ComplexCardPool is exhausted, add a Wound
-            if (ComplexCardPool.Count == 0)
-            {
-                ComplexCardPool.Add(new Wound());
-            }
+            ActionCard replacement = PullComplexCard();
+            DraftableCardPool.Add(replacement);
         }
     }
 
-    // Grabs a random complex card from the complex pool
+    // Adds a random complex card from the complex pool to the collection
     public static void DraftComplexCard()
     {
-        ActionCard card = ComplexCardPool[0];
+        ActionCard card = PullComplexCard();
+        AddCardToCollection(card);
+    }
+
+    public static void AddCardToCollection(ActionCard card)
+    {
         CardCollection.Add(card); // Draft the new card
-        Console.WriteLine("Added one '" + card.name + "' card to your collection.");
+        Console.WriteLine("Added '" + card.name + "' card to your collection.");
+    }
+
+    // Removes and returns a random card from the draftable pool.
+    // Replaces it with a card from the complex pool.
+    public static ActionCard PullDraftableCard()
+    {
+        ActionCard card = DraftableCardPool[0];
+        DraftableCardPool.RemoveAt(0);
+        ActionCard replacement = PullComplexCard();
+        DraftableCardPool.Add(replacement);
+        return card;
+    }
+
+    // Removes and returns a random complex card from the complex pool.
+    // Replaces it with a Wound if the pool is empty.
+    public static ActionCard PullComplexCard()
+    {
+        ActionCard card = ComplexCardPool[0];
         ComplexCardPool.RemoveAt(0);
         // If ComplexCardPool is exhausted, add a Wound
         if (ComplexCardPool.Count == 0)
         {
             ComplexCardPool.Add(new Wound());
         }
+        return card;
     }
 
 
@@ -465,7 +503,7 @@ public static class CurrentRun
         // Remove card draft from encounter pool, it's just way worse than other options.
         // Do not add any shops until the player clears the first encounter.
 
-        for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 10; i++)
         {
             // Add 10x upgrade Encounter
             EncounterPool.Add(new Upgrade());
@@ -497,6 +535,38 @@ public static class CurrentRun
         }
 
         Console.WriteLine("Populated Encounter pool.");
+    }
+    
+    public static void PopulateShopPool()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            // Add 10x Card Shop
+            ShopPool.Add(new CardShop());
+        }
+        for (int i = 0; i < 10; i++)
+        {
+            // Add 10x Item Shop
+            ShopPool.Add(new ItemShop());
+        }
+        // TODO: replace shops with higher tier ones?
+        Console.WriteLine("Populated Shop pool.");
+    }
+
+    // Pulls a random entry from the shop pool, and adds it to the normal encounter pool
+    public static void AddRandomShopToPool()
+    {
+        Shuffle(ShopPool);
+        Encounter randomShop = ShopPool[0];
+        if(randomShop is CardShop)
+        {
+            Console.WriteLine("DEBUG: Added 1 card shop to encounter pool.");
+        }
+        else
+        {
+            Console.WriteLine("DEBUG: Added 1 item shop to encounter pool.");
+        }
+        EncounterPool.Add(randomShop);
     }
 
 

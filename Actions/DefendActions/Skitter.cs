@@ -7,7 +7,7 @@ public class Skitter : Action
         this.actionType = ActionType.DEFEND;
         this.magicNumber = 1;
         this.targetting = TargetCategory.SELF;
-        this.description = "Dodge the next attack.";
+        this.description = "Dodge the first attack next turn.";
     }
 
 

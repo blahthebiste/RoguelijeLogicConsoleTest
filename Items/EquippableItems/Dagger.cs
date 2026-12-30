@@ -7,8 +7,8 @@ public class Dagger : EquipmentItem {
         this.stabInstance = new Stab();
         this.stabInstance.equippedItem = this; // Still show dagger as equipped
         this.name = "Dagger";
-        this.description = "Replace your Defend action with '" + stabInstance + "'.";
-        this.slot = ActionType.DEFEND;
+        this.description = "Gain the '" + stabInstance + "' action.";
+        this.slot = ActionType.ANY;
         this.tier = 1;
     }
 
@@ -17,16 +17,15 @@ public class Dagger : EquipmentItem {
         if(this.getOwner() == null) {
             return;
         }
-        stabInstance.owner = this.getOwner();
-        // Replace parent action in action list with Stab
-        this.replaceAction(this.stabInstance);
+        this.getOwner()!.ActionList.Add(stabInstance);
+        this.getOwner()!.assignActionOwnership();
     }
 
 
     public override void onUnequip() {
         base.onUnequip();
-        // Replace parent action in action list with the original action that was replaced
-        this.restoreOriginalAction();
+        this.getOwner()!.ActionList.Remove(stabInstance);
+        this.getOwner()!.assignActionOwnership();
     }
 
 }

@@ -355,6 +355,7 @@ public class Entity : Events
         }
         nextAction.use(nextTarget, null); // Null modifier, entities outside of player control don't use cards
         Battlefield.TriggerOnActionResolved(getNextAction()); // Post-Resolve events for AI actions
+        nextAction = null;
         decideNextActionIndex();
         Thread.Sleep(500); // Add a delay when an entity finishes its turn.
     }

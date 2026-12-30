@@ -13,7 +13,7 @@ public class Taunting : StatusEffect {
         // Add owner to Taunters list:
         Battlefield.Taunters.Add(owner!);
         // If this is on a player side entity, update enemy targets:
-        if (!owner!.hostile)
+        if (!owner.hostile)
         {
             // Go through all enemies, and for those that target allies, change the target
             foreach (Entity enemy in Battlefield.EnemySide)
@@ -29,12 +29,14 @@ public class Taunting : StatusEffect {
 
     public override void onRemoved() {
         // Remove owner from Taunters list:
-        Battlefield.Taunters.Remove(owner!);
+        Console.WriteLine("DEBUG: Taunt wears off. Remove "+owner.name+" from Taunters list");
+        Battlefield.Taunters.Remove(owner);
     }
 
     public override void onDeath() {
         // Remove owner from Taunters list:
-        Battlefield.Taunters.Remove(owner!);
+        Console.WriteLine("DEBUG: Taunter died. Remove "+owner.name+" from Taunters list");
+        Battlefield.Taunters.Remove(owner);
     }
 
     // Decrement every turn

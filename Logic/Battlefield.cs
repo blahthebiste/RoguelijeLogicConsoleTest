@@ -240,16 +240,9 @@ public static class Battlefield
             CurrentRun.LoseLives(1);
             Environment.Exit(0); // TODO: Replace ending the application with a kick to main menu
         }
+        // Chance to add shops to the encounter pool after each fight.
+        CurrentRun.AddRandomShopToPool();
         CurrentRun.ZoneProgress += 1;
-        if (CurrentRun.ZoneProgress == 4)
-        {
-            // After act 1 of the zone, shops are more common
-            for (int i = 0; i < 10; i++)
-            {
-                // Add 10x bonus shop Encounter
-                CurrentRun.EncounterPool.Add(new Shop());
-            }
-        }
     }
 
     //========================================UTILITY FUNCTIONS========================================

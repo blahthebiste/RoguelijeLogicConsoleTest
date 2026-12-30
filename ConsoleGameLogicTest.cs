@@ -591,7 +591,7 @@ void printEnemyInfoFromNameOrIndex(string enemyNameOrIndex) {
 }
 
 void printEnemyInfo(Entity enemy) {
-    Console.WriteLine(enemy.name);
+    Console.WriteLine(enemy.name + " -- " + enemy.description);
     if(!enemy.isInanimate) Console.WriteLine("HP: "+enemy.currentHP+"/"+enemy.maxHP);
     Console.WriteLine("Actions:");
     foreach(Action action in enemy.ActionList) {

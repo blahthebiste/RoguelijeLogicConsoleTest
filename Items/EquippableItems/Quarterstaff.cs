@@ -8,13 +8,13 @@ public class Quarterstaff : EquipmentItem {
         parryInstance.hasEquipmentSlot = false; // Show that the new action does not come with equipment slots.
         this.name = "Quarterstaff";
         this.description = "Gain the '" + parryInstance + "' action.";
-        this.slot = ActionType.ATTACK;
+        this.slot = ActionType.ANY;
         this.tier = 1;
     }
 
     public override void onEquip() {
         base.onEquip();
-        // Add Strike action to owners action list
+        // Add Parry action to owners action list
         if(this.getOwner() == null) {
             return;
         }
@@ -28,7 +28,7 @@ public class Quarterstaff : EquipmentItem {
         if(this.getOwner() == null) {
             return;
         }
-        // Remove Strike action to owners action list
+        // Remove Parry action to owners action list
         this.getOwner()!.ActionList.Remove(parryInstance);
         this.getOwner()!.assignActionOwnership();
     }
