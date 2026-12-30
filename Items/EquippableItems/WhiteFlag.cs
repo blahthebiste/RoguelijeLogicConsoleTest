@@ -9,7 +9,7 @@ public class WhiteFlag : EquipmentItem {
         this.tier = 2;
     }
 
-    // Triggers whenever the action that the item is equipped to is used
+    // Triggers after the action that the item is equipped to is used successfully
     public override Action onUseEquippedAction(Action actionBeingUsed) {
         if(this.getOwner() != null) {
             // Apply the piety buff

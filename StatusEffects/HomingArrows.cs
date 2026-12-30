@@ -16,7 +16,7 @@ public class HomingArrows : StatusEffect {
 	}
 
     // New version: only affect actions within the list. Modifies the action in place until it resolves.
-    public override Action onUseAction(Action actionBeingUsed)
+    public override Action beforeUseAction(Action actionBeingUsed)
     {
         if(AffectedList.Contains(actionBeingUsed.name))
         {

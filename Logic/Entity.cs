@@ -15,6 +15,7 @@ public class Entity : Events
     public List<Action> ActionListMinusPassives = new List<Action>(); // Used for enemies determining what action to use next
     public List<StatusEffect> EffectList = new List<StatusEffect>(); // All status effects currently on the entity.
     public Action? previousAction = null;
+    public Action? nextAction = null;
 
     // For non-player controlled entities only:
     // Tracks what the entity is about to do each turn.
@@ -47,9 +48,10 @@ public class Entity : Events
         this.playerControlled = playerControlled;
         currentHP = maxHP;
         exhausted = false;
+        idle.owner = this;
     }
 
-        // Constructor from data
+    // Constructor from data
     public Entity(string characterID)
     {
         EntityData? data = DataRegistry.CharacterData.getEntityDataByName(characterID);
@@ -76,6 +78,7 @@ public class Entity : Events
         currentHP = maxHP;
         master = data.Master;
         assignActionOwnership();
+        idle.owner = this;
     }
 
     // Prints out full details about the entity
@@ -112,6 +115,8 @@ public class Entity : Events
                 ActionListMinusPassives.Add(act);
             }
         }
+        // Just to be sure...
+        idle.owner = this;
     }
 
     // Should always be used instead of direct HP operations
@@ -298,6 +303,7 @@ public class Entity : Events
             // Some actions do not require a target, but still need to be checked for usability:
             if (!getNextAction().requiresTarget() && getNextAction().canUse(null))
             {
+                nextAction = getNextAction();
                 setNextTarget(null);
                 return;
             }
@@ -305,13 +311,17 @@ public class Entity : Events
             Entity? chosenTarget = chooseNextTarget(getNextAction());
             if (chosenTarget != null)
             {
+                nextAction = getNextAction();
                 setNextTarget(chosenTarget);
                 return;
             }
             // That action could not find a valid target. Move onto the next.
             decideNextActionIndex();
         }
-        // Every non-passive action was unable to find a valid target. SKip turn
+        // Every non-passive action was unable to find a valid target. Skip turn
+        Console.WriteLine(this.name+" has no usable actions!");
+        setNextTarget(null);
+        nextAction = idle;
     }
 
     // Entity takes its turn. This involves using their action, and then selecting the next one.
@@ -319,18 +329,30 @@ public class Entity : Events
     // Should never be called for a playerControlled character.
     public void takeTurn()
     {
+        if(nextAction == null && !exhausted)
+        {
+            Console.WriteLine("ERROR: null nextAction!");
+            return;
+        }
         if (playerControlled)
         {
             Console.WriteLine("ERROR: entity is under player control, and should not automatically take their turn!");
             return;
         }
-        
-        Action nextAction = getNextAction();
 		// If owner is exhausted, they cannot act
-		if(exhausted && !nextAction.freeAction) {
+		if(nextAction != null && exhausted && !nextAction.freeAction) {
             Console.WriteLine(name+" cannot act, for they are exhausted!");
             return;
 		}
+		if(nextAction == null && exhausted) {
+            Console.WriteLine(name+" cannot act, for they are exhausted!");
+            return;
+		}
+        if(nextAction == null)
+        {
+            Console.WriteLine("ERROR: null nextAction!");
+            return;
+        }
         nextAction.use(nextTarget, null); // Null modifier, entities outside of player control don't use cards
         Battlefield.TriggerOnActionResolved(getNextAction()); // Post-Resolve events for AI actions
         decideNextActionIndex();
@@ -540,7 +562,12 @@ public class Entity : Events
             //Console.WriteLine("ERROR: action list of "+getNextTargetName()+" was empty! Returning Idle for next action");
             return idle;
         }
-        return ActionListMinusPassives[nextActionIndex];
+        if(nextAction == null)
+        { // If not assigned, fetch it based on index
+            return ActionListMinusPassives[nextActionIndex];
+        }
+        // If nextActon was already assigned, just return it
+        return nextAction;
     }
 
     public void decideNextActionIndex()
@@ -677,7 +704,7 @@ public class Entity : Events
             // Check hero side for Piety, leave peacefully if HP < max piety
             foreach (Entity hero in Battlefield.PlayerSide)
             {
-                if (hero != null && !hero.isInanimate && hero.HasStatusEffect("Piety") && hero.GetStatusEffect("Piety")!.amount >= currentHP)
+                if (!this.isInanimate && hero != null && hero.HasStatusEffect("Piety") && hero.GetStatusEffect("Piety")!.amount >= currentHP)
                 {
                     Console.WriteLine(hero.name + " is too pious! " + name + " leaves combat peacefully.");
                     fleeing = true;
@@ -690,7 +717,7 @@ public class Entity : Events
             // Check enemy side for Piety, leave peacefully if HP < max piety
             foreach (Entity enemy in Battlefield.EnemySide)
             {
-                if (enemy != null && !enemy.isInanimate && enemy.HasStatusEffect("Piety") && enemy.GetStatusEffect("Piety")!.amount >= currentHP)
+                if (!this.isInanimate && enemy != null && enemy.HasStatusEffect("Piety") && enemy.GetStatusEffect("Piety")!.amount >= currentHP)
                 {
                     Console.WriteLine(enemy.name + " is too pious! " + name + " leaves combat peacefully.");
                     fleeing = true;
@@ -732,20 +759,40 @@ public class Entity : Events
     }
 
     // Triggered every time an entity acts
-    public override Action onUseAction(Action actionBeingUsed)
+    public override Action beforeUseAction(Action actionBeingUsed)
     {
         // "Used action" event for all status effects on the entity
         foreach (StatusEffect eff in EffectList.ToList())
         {
-            actionBeingUsed = eff.onUseAction(actionBeingUsed);
+            actionBeingUsed = eff.beforeUseAction(actionBeingUsed);
         }
         // "Used action" event for all actions and items on the entity
         foreach (Action act in ActionList.ToList())
         {
-            act.onUseAction(actionBeingUsed);
+            act.beforeUseAction(actionBeingUsed);
             if (act.equippedItem != null)
             {
-                actionBeingUsed = act.equippedItem.onUseAction(actionBeingUsed);
+                actionBeingUsed = act.equippedItem.beforeUseAction(actionBeingUsed);
+            }
+        }
+        return actionBeingUsed;
+    }
+
+    // Triggered every time an entity acts
+    public override void afterUseAction(Action actionBeingUsed)
+    {
+        // "Used action" event for all status effects on the entity
+        foreach (StatusEffect eff in EffectList.ToList())
+        {
+            eff.afterUseAction(actionBeingUsed);
+        }
+        // "Used action" event for all actions and items on the entity
+        foreach (Action act in ActionList.ToList())
+        {
+            act.afterUseAction(actionBeingUsed);
+            if (act.equippedItem != null)
+            {
+                act.equippedItem.afterUseAction(actionBeingUsed);
                 if (act == actionBeingUsed)
                 {
                     // "Used action" event for the item equipped to the action
@@ -753,7 +800,6 @@ public class Entity : Events
                 }
             }
         }
-        return actionBeingUsed;
     }
 
     // Triggered every time an opposing entity acts

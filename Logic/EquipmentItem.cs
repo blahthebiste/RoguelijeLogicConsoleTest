@@ -317,16 +317,32 @@ public class EquipmentItem : Item {
             Console.WriteLine("ERROR: "+this.name+" could not find an index for the old action!");
             return;
         }
+        Action newAction = getOwner()!.ActionList[actionIndex];
+        Console.WriteLine("DEBUG: restoring original action while unequipping "+this.name+".");
+        Console.WriteLine("DEBUG: original action = "+oldAction.name);
+        if(oldAction.equippedItem != null)
+        {
+            Console.WriteLine("DEBUG: original equipped = "+oldAction.equippedItem.name);
+        }
+        Console.WriteLine("DEBUG: replacement action = "+newAction.name);
+        if(newAction.equippedItem != null)
+        {
+            Console.WriteLine("DEBUG: replacement equipped = "+newAction.equippedItem.name);
+        }
         if(emptyOriginalActionsItemSlot) {
             // Useful, since this is usually only called when unequipping the item anyway
             // Necessary, because the item will remember what was equipped to it
+             Console.WriteLine("DEBUG: emptying equipped for oldAction");
             oldAction.equippedItem = null;
-        } 
+        }
+        Console.WriteLine("DEBUG: putting old action back!");
         getOwner()!.ActionList[actionIndex] = oldAction;
         getOwner()!.assignActionOwnership();
+        Console.WriteLine("DEBUG: returned action = "+getOwner()!.ActionList[actionIndex].name);
         // Reset values
         actionIndex = -1;
         oldAction = null;
+        parentAction = null;
     }
 
     public bool isEquipped(){
@@ -343,7 +359,7 @@ public class EquipmentItem : Item {
     }
 
 
-    // Triggers whenever the action that the item is equipped to is used
+    // Triggers after the action that the item is equipped to is used successfully
     public virtual Action onUseEquippedAction(Action actionBeingUsed) {
         return actionBeingUsed;
     }

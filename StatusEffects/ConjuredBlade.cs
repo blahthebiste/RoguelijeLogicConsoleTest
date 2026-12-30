@@ -71,14 +71,13 @@ public class ConjuredBlade : StatusEffect {
     }
 
 
-    public override Action onUseAction(Action act)
+    public override void afterUseAction(Action act)
     {
         // if used Twin Slash, decrement:
         if (act == twinslashInstance)
         {
             this.Decrease(1); // Wears down by 1
         }
-        return act;
     }
 
 }

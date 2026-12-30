@@ -12,7 +12,7 @@ public class Charged : StatusEffect {
     // New version: only affect actions within the list. Modifies the action in place until it resolves.
     // Just add the proper modifier to the action's modifier list. It will be cleared automatically
     // after the action resolves.
-    public override Action onUseAction(Action actionBeingUsed)
+    public override Action beforeUseAction(Action actionBeingUsed)
     {
         if(AffectedList.Contains(actionBeingUsed.name))
         {

@@ -25,12 +25,11 @@ public class Bloodlust : Action {
     }
 
     // Remove effects when resting
-    public override Action onUseAction(Action actionBeingUsed) {
+    public override void afterUseAction(Action actionBeingUsed) {
         if(owner != null && actionBeingUsed.actionType == ActionType.REST) {
             // Remove Strength status effect
             this.owner.AddStatusEffect(new Strength(-magicNumber, this.owner));
             // Bleed status effect removes itself when resting anyway.
         }
-        return actionBeingUsed;
     }
 }

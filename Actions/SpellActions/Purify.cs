@@ -12,15 +12,20 @@ public class Purify : Action {
     }
 
     public override bool useOnTarget(Entity? target) {
+        List<StatusEffect> newEffectList = new List<StatusEffect>();
         // Cleanse debuffs
         foreach (StatusEffect eff in target!.EffectList)
         {
-            if(eff.isDebuff)
+            if(!eff.isDebuff)
             {
-                target.EffectList.Remove(eff);
+                newEffectList.Add(eff);
+            }
+            else
+            {
                 Console.WriteLine("Cleansed "+eff.name+" from "+target.name+"!");
             }
         }
+        target.EffectList = newEffectList;
         // Apply healing
         target!.ReceiveHealing((int)(properties.healing*properties.healingMult));
         return true;

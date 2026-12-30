@@ -18,10 +18,9 @@ public class Bleed : StatusEffect {
     }
 
     // Remove Bleed when resting
-    public override Action onUseAction(Action actionBeingUsed) {
+    public override void afterUseAction(Action actionBeingUsed) {
         if(owner != null && actionBeingUsed.actionType == ActionType.REST) {
             owner.RemoveStatusEffectByName(this.name);
         }
-        return actionBeingUsed;
     }
 }

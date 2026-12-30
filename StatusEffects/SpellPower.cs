@@ -9,7 +9,7 @@ public class SpellPower : StatusEffect {
         this.owner = owner;
     }
 
-    public override Action onUseAction(Action actionBeingUsed)
+    public override Action beforeUseAction(Action actionBeingUsed)
     {
         if(AffectedList.Contains(actionBeingUsed.name))
         {

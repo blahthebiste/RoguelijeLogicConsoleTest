@@ -48,10 +48,16 @@ public class Events
 		return prop;
 	}
 
-    // Triggered every time this entity acts
-    public virtual Action onUseAction(Action actionBeingUsed)
+    // Triggered every time this entity acts, before the action takes place.
+    public virtual Action beforeUseAction(Action actionBeingUsed)
     {//
         return actionBeingUsed;
+    }
+
+    // Triggered every time this entity acts, after the action resolves.
+    public virtual void afterUseAction(Action actionBeingUsed)
+    {//
+        
     }
 
     // Triggered every time an opposing entity acts

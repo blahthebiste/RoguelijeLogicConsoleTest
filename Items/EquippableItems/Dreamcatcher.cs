@@ -9,7 +9,7 @@ public class Dreamcatcher : EquipmentItem {
         this.tier = 1;
     }
 
-    // Triggers whenever the action that the item is equipped to is used
+    // Triggers after the action that the item is equipped to is used successfully
     public override Action onUseEquippedAction(Action actionBeingUsed) {
         if(this.getOwner() != null) {
             List<StatusEffect> newEffectList = new List<StatusEffect>();

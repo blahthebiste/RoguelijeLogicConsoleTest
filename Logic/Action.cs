@@ -157,8 +157,8 @@ public class Action : Events {
 		targetList = new List<Entity>(); // Reset the target list
 		appliedModifiers = new List<Modifier>(); // Reset the modifier list
 		// Use a copy of properties for determining targeting
-		properties = new ActionProperties(this);
-		properties = ApplyPassiveProperties(properties); // Reset action properties. Generate new copy using this action
+		properties = new ActionProperties(this); // Reset action properties.
+		properties = ApplyPassiveProperties(properties); // Generate new copy using this action
 		properties.freeAction = free || properties.freeAction;
 		// If this action currently has modifiers, apply them to change the properites of the action:
 		if (modifiers != null && modifiers.Count > 0) {
@@ -171,7 +171,7 @@ public class Action : Events {
 			targetList.Add(mainTarget); // If we were passed a target, just use it
 			applyAboveBelow(mainTarget, properties, targetList);
 		}
-		owner!.onUseAction(this); // Trigger event; this can modify the target and modifier lists
+		owner!.beforeUseAction(this); // Trigger event; this can modify the target and modifier lists
 		if (targetList != null)
 		{
 			foreach (Entity target in targetList)
@@ -245,6 +245,7 @@ public class Action : Events {
 				}	
 			}
 			// Run the following event code only after action succeeds
+			owner.afterUseAction(this);
 			if(owner!.hostile)
 			{
 				// Trigger onEnemyUsedAction for all heroes

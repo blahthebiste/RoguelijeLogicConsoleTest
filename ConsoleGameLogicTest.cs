@@ -775,11 +775,13 @@ string formatEntityInCombat(Entity ent)
 }
 
 void endPlayerTurn() {
-    if (CurrentRun.InCombat)
+    if (!CurrentRun.InCombat)
     {
-        Battlefield.endTurn();
-        Thread.Sleep(1000); // Add a delay between end turn and start of turn
+        Console.WriteLine("Cannot use this command outside of combat!");
+        return;
     }
+    Battlefield.endTurn();
+    Thread.Sleep(1000); // Add a delay between end turn and start of turn
     // Combat may end with that turn. Only run startRound if it is still going
     if (CurrentRun.InCombat)
     {
@@ -1111,9 +1113,11 @@ void unequipItem(string itemName, string heroName) {
         if(action.equippedItem != null && action.equippedItem.name.ToLower().Trim().Replace(' ','_') == itemName) {
             // Have to check for replaced actions too
             if(action.equippedItem.oldAction != null) {
+                Console.WriteLine("DEBUG: Unequipping "+action.equippedItem.oldAction.name+".");
                 action.equippedItem.oldAction.Unequip();
             }
             else {
+                Console.WriteLine("DEBUG: Unequipping "+action.name+".");
                 action.Unequip();
             }
             Console.WriteLine(heroName+" unequipped "+itemName+".");
@@ -1298,7 +1302,7 @@ void moveHero(string heroName, string benchOrParty)
     {
         foreach(PlayerCharacter hero in CurrentRun.Bench) {
             if(heroName.ToLower() == hero.name.ToLower()) {
-                Console.WriteLine("Moving "+hero.name+" to the PArty.");
+                Console.WriteLine("Moving "+hero.name+" to the Party.");
                 CurrentRun.MoveToParty(hero);
                 return;
             }
