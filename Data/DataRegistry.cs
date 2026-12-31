@@ -349,6 +349,8 @@ public static class DataRegistry {
                     return new Vanish();
 
                 //==========HIDDEN PASSIVES==========
+                case "doesnotflee":
+                    return new DoesNotFlee();
                 case "fleeswhenalone":
                     return new FleesWhenAlone();
                 case "fleeswhenoutofspells":

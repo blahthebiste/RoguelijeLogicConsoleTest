@@ -700,12 +700,17 @@ public class Entity : Events
                 action.equippedItem.startOfTurn();
             }
         }
+        // Skip piety check if entity does not flee, or is inanimate:
+        if(HasPassive("DoesNotFlee") || isInanimate)
+        {
+            return;
+        }
         if (hostile)
         {
             // Check hero side for Piety, leave peacefully if HP < max piety
             foreach (Entity hero in Battlefield.PlayerSide)
             {
-                if (!isInanimate && hero != null && hero.HasStatusEffect("Piety") && hero.GetStatusEffect("Piety")!.amount >= currentHP)
+                if (hero != null && hero.HasStatusEffect("Piety") && hero.GetStatusEffect("Piety")!.amount >= currentHP)
                 {
                     Console.WriteLine(hero.name + " is too pious! " + name + " leaves combat peacefully.");
                     fleeing = true;
@@ -718,7 +723,7 @@ public class Entity : Events
             // Check enemy side for Piety, leave peacefully if HP < max piety
             foreach (Entity enemy in Battlefield.EnemySide)
             {
-                if (!this.isInanimate && enemy != null && enemy.HasStatusEffect("Piety") && enemy.GetStatusEffect("Piety")!.amount >= currentHP)
+                if (enemy != null && enemy.HasStatusEffect("Piety") && enemy.GetStatusEffect("Piety")!.amount >= currentHP)
                 {
                     Console.WriteLine(enemy.name + " is too pious! " + name + " leaves combat peacefully.");
                     fleeing = true;
