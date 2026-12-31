@@ -3,7 +3,7 @@ public class Obstruct : Action {
     public Obstruct() {
         this.name = "Obstruct";
         this.actionType = ActionType.DEFEND;
-        this.block = 10;
+        this.block = 8;
         this.targetting = TargetCategory.SELF;
         this.description = "Generate "+block+" Block.";
     }

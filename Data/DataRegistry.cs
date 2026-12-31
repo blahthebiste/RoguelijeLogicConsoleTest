@@ -194,18 +194,18 @@ public static class DataRegistry {
 
         // Translates a card name into a card object. Returns null if none are found.
         public static ActionCard? getCardByName(string cardName) {
-            switch(cardName.ToLower().Trim()) {
+            switch(cardName.ToLower().Trim().Replace(" " ,"")) {
 
                 // Basics
-                case "basic attack":
+                case "basicattack":
                     return new BasicAttack();
-                case "basic defend":
+                case "basicdefend":
                     return new BasicDefend();
-                case "basic rest":
+                case "basicrest":
                     return new BasicRest();
-                case "basic skill":
+                case "basicskill":
                     return new BasicSkill();
-                case "basic spell":
+                case "basicspell":
                     return new BasicSpell();
 
                 // Dual
@@ -239,22 +239,30 @@ public static class DataRegistry {
                     return new ShiftCard();
 
                 // Personal cards
+                case "bolster":
+                    return new Bolster();
                 case "channel":
                     return new Channel();
                 case "coordinate":
                     return new Coordinate();
+                case "destiny":
+                    return new Destiny();
                 case "engage":
                     return new Engage();
                 case "flank":
                     return new Flank();
                 case "reposition":
                     return new Reposition();
-                case "safe haven":
+                case "safehaven":
                     return new SafeHaven();
                 case "slaughter":
                     return new Slaughter();
-                case "sword n' board":
+                case "swordn'board":
                     return new SwordnBoard();
+                case "waitingroom":
+                    return new WaitingRoom();
+                case "wisdom":
+                    return new Wisdom();
                 default:
                     Console.WriteLine("ERROR: no card registered under the name "+cardName);
                     return null;
@@ -266,11 +274,13 @@ public static class DataRegistry {
 
         // Translates an action name into an action object. Returns null if none are found.
         public static Action? getActionByName(string actionName) {
-            switch(actionName.ToLower().Trim()) {
+            switch(actionName.ToLower().Trim().Replace(" " ,"")) {
 
                 //==========ATTACKS==========
                 case "actnatural":
                     return new ActNatural();
+                case "amputate":
+                    return new Amputate();
                 case "bash":
                     return new Bash();
                 case "bite":
@@ -307,6 +317,8 @@ public static class DataRegistry {
                     return new Whack();
 
                 //==========DEFENDS==========
+                case "armorup":
+                    return new ArmorUp();
                 case "backflip":
                     return new Backflip();
                 case "block":
@@ -321,6 +333,8 @@ public static class DataRegistry {
                     return new Determination();
                 case "dodge":
                     return new Dodge();
+                case "intensivecare":
+                    return new IntensiveCare();
                 case "intimidate":
                     return new Intimidate();
                 case "obstruct":
@@ -433,8 +447,12 @@ public static class DataRegistry {
                     return new Devour();
                 case "grasp":
                     return new Grasp();
+                case "guidance":
+                    return new Guidance();
                 case "hook":
                     return new Hook();
+                case "incision":
+                    return new Incision();
                 case "leap":
                     return new Leap();
                 case "loose":
@@ -443,8 +461,12 @@ public static class DataRegistry {
                     return new Shift();
                 case "shoot":
                     return new Shoot();
+                case "smith":
+                    return new Smith();
                 case "snipe":
                     return new Snipe();
+                case "stitch":
+                    return new Stitch();
                 case "subtlepoison":
                     return new SubtlePoison();
                 case "swaparrows":
@@ -483,6 +505,8 @@ public static class DataRegistry {
                     return new Favor();
                 case "forcefield":
                     return new Forcefield();
+                case "foretell":
+                    return new Foretell();
                 case "frostbreath":
                     return new FrostBreath();
                 case "grow":
@@ -533,6 +557,8 @@ public static class DataRegistry {
                     return new RightfulHeir();
                 case "restore":
                     return new Restore();
+                case "sealfate":
+                    return new SealFate();
                 case "surge":
                     return new Surge();
                 case "takeflight":
@@ -558,7 +584,7 @@ public static class DataRegistry {
     public static class ItemData {
         // Translates an action name into an action object. Returns null if none are found.
         public static Item? getItemByName(string itemName) {
-            switch(itemName.ToLower().Trim()) {
+            switch(itemName.ToLower().Trim().Replace(" " ,"")) {
                 case "shortsword":
                     return new Shortsword();
                 case "longbow":

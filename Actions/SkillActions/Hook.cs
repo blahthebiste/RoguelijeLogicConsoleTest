@@ -9,6 +9,6 @@ public class Hook : Action {
 
     public override bool useOnce() {
         Console.WriteLine(this.description);
-        return CardManager.retrieveCard();
+        return CardManager.RetrieveCardFromDiscard();
     }
 }

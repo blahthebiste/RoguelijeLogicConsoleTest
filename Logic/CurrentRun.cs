@@ -558,14 +558,14 @@ public static class CurrentRun
     {
         Shuffle(ShopPool);
         Encounter randomShop = ShopPool[0];
-        if(randomShop is CardShop)
-        {
-            Console.WriteLine("DEBUG: Added 1 card shop to encounter pool.");
-        }
-        else
-        {
-            Console.WriteLine("DEBUG: Added 1 item shop to encounter pool.");
-        }
+        // if(randomShop is CardShop)
+        // {
+        //     Console.WriteLine("DEBUG: Added 1 card shop to encounter pool.");
+        // }
+        // else
+        // {
+        //     Console.WriteLine("DEBUG: Added 1 item shop to encounter pool.");
+        // }
         EncounterPool.Add(randomShop);
     }
 
@@ -919,7 +919,7 @@ public static class CurrentRun
             ModifierPool.Add(new AgileMod());
             ModifierPool.Add(new BoldMod());
             ModifierPool.Add(new DippedMod());
-            ModifierPool.Add(new FlankingMod());
+            ModifierPool.Add(new ExposingMod());
             ModifierPool.Add(new IcyMod());
             ModifierPool.Add(new PiousMod());
             ModifierPool.Add(new PureMod());

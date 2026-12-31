@@ -1,8 +1,8 @@
-public class FlankingMod : Modifier {
+public class ExposingMod : Modifier {
     
-    public FlankingMod()
+    public ExposingMod()
     {
-        this.name = "Flanking";
+        this.name = "Exposing";
         this.description = "Applies 1 Exposed to the target.";
     }
 
@@ -13,7 +13,7 @@ public class FlankingMod : Modifier {
             Console.WriteLine("ERROR: null target passed to modifier " + this.name + "!");
             return;
         }
-        Console.WriteLine("Applying Exposed due to Flanking modifier!");
+        Console.WriteLine("Applying Exposed due to Exposing modifier!");
         target.AddStatusEffect(new Exposed(1, target));
     }
 }

@@ -47,7 +47,8 @@
 			"Harden"
 		],
 		"UpgradeList": [
-			"Knight"
+			"Knight",
+			"Armorer"
 		]
 	},
 	{
@@ -64,7 +65,8 @@
 			"Restore"
 		],
 		"UpgradeList": [
-			"Priest"
+			"Priest",
+			"Surgeon"
 		]
 	},
 	{
@@ -81,7 +83,8 @@
 			"Zap"
 		],
 		"UpgradeList": [
-			"Channeler"
+			"Channeler",
+			"Sage"
 		]
 	},
 	{
@@ -153,6 +156,23 @@
 		]
 	},
 	{
+		"Name": "Armorer",
+		"Description": "Upgrade your allies",
+		"HP": 12,
+		"Level":2,
+		"PersonalCard": "Bolster",
+		"ActionList": [
+			"Bash",
+			"Obstruct",
+			"ArmorUp",
+			"Smith",
+			"Repose"
+		],
+		"UpgradeList": [
+			
+		]
+	},
+	{
 		"Name": "Ranger",
 		"Description": "Leads the way",
 		"HP": 12,
@@ -204,6 +224,23 @@
 		]
 	},
 	{
+		"Name": "Sage",
+		"Description": "Sees the future, and perhaps, changes it",
+		"HP": 12,
+		"Level":2,
+		"PersonalCard": "Wisdom",
+		"ActionList": [
+			"Parry",
+			"Tend",
+			"Guidance",
+			"Foretell",
+			"Seal Fate"
+		],
+		"UpgradeList": [
+			
+		]
+	},
+	{
 		"Name": "Priest",
 		"Description": "Heals, cleanses debuffs, and prays for your salvation",
 		"HP": 12,
@@ -215,6 +252,23 @@
 			"Recover",
 			"Daze",
 			"Purify"
+		],
+		"UpgradeList": [
+			
+		]
+	},
+	{
+		"Name": "Surgeon",
+		"Description": "Ze healing is not as rewarding as ze hurting",
+		"HP": 11,
+		"Level":2,
+		"PersonalCard": "Waiting Room",
+		"ActionList": [
+			"Amputate",
+			"IntensiveCare",
+			"Incision",
+			"Stitch",
+			"Recover"
 		],
 		"UpgradeList": [
 			

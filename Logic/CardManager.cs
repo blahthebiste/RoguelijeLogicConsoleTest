@@ -100,7 +100,7 @@ public static class CardManager {
 	// Prompts the player to choose a card in their discard pile.
 	// Puts the chosen card into their hand.
 	// Returns false if the discard pile was empty, or the player cancelled.
-	public static bool retrieveCard() {
+	public static bool RetrieveCardFromDiscard() {
 		if(DiscardPile.Count == 0) {
 			Console.WriteLine("Your discard pile is empty!");
 			return false;
@@ -136,6 +136,85 @@ public static class CardManager {
 
 	}
 
+	// Prompts the player to choose a card in their draw pile.
+	// Puts the chosen card into their hand.
+	// Returns false if the draw pile was empty, or the player cancelled.
+	public static bool RetrieveCardFromDrawPile() {
+		if(DrawPile.Count == 0) {
+			Console.WriteLine("Your draw pile is empty!");
+			return false;
+		}
+		while(true) {
+			Console.WriteLine("Choose a card to draw:");
+			int cardCount = 0;
+			foreach(ActionCard card in DrawPile) {
+                cardCount++;
+				Console.WriteLine("\t[Card "+cardCount+"] "+card.ToString()+"\n");
+			}
+			Console.Write("\n> ");
+            string? cmd = Console.ReadLine();
+            if(cmd == null) continue;
+            if(cmd.ToLower().Trim() == "exit" || cmd.ToLower().Trim() == "quit" || cmd.ToLower().Trim() == "cancel" || cmd.ToLower().Trim() == "back") {
+                Console.WriteLine("");
+                Console.WriteLine("Cancelling card retrieval.");
+                return false;
+            }
+            if(int.TryParse(cmd.ToLower().Trim(), out int cardSelection)) {
+				if(cardSelection <= cardCount && cardSelection > 0) {
+					ActionCard chosenCard = DrawPile[cardSelection - 1];
+					Console.WriteLine("Returned "+chosenCard.name+" to your hand.");
+					DrawPile.Remove(chosenCard);
+					Hand.Add(chosenCard);
+					return true;
+				}
+                else {
+                    Console.WriteLine("Must enter a number between 1 and "+cardCount+".\n");
+                }
+			}
+		}
+
+	}
+
+
+	// Searches the discard and draw pile for the specified card, and places it in the hand.
+	public static bool returnCardToHand(ActionCard card)
+	{
+		if(DiscardPile.Remove(card) || DrawPile.Remove(card))
+		{
+			Hand.Add(card);
+			return true;
+		}
+		else
+		{
+			Console.WriteLine("ERROR: cannot return "+card.name+" to hand. It was not found in the discard or draw piles!");
+			return false;
+		}
+	}
+
+
+	// Shuffles the given card into the specified pile.
+	// TODO: If it was already in a different pile, removes it.
+	public static bool ShuffleCardIntoPile(ActionCard card, string pileName)
+	{
+		switch(pileName.ToLower().Trim())
+		{
+			case "draw":
+				DrawPile.Add(card);
+				randomizeDrawPileOrder();
+				Console.WriteLine("Shuffled "+card.name+" into Draw Pile.");
+				return true;
+			case "discard":
+				DiscardPile.Add(card);
+				// No need to randomize discard pile order.
+				Console.WriteLine("Added "+card.name+" into Discard Pile.");
+				return true;
+			default:
+				Console.WriteLine("ERROR: '"+pileName+"' is not a valid pile name. Must be either 'draw' or 'discard'.");
+				return false;
+
+		}
+	}
+
 	public static void discardHand() {
 		foreach(ActionCard card in Hand) {
 			DiscardPile.Add(card); // Put all cards from hand into discard pile
@@ -150,17 +229,6 @@ public static class CardManager {
 		DiscardPile = new List<ActionCard>(); // Reset discard pile
 		randomizeDrawPileOrder();
 	}
-	
-	// Source: https://stackoverflow.com/a/69220421/5086634
-	// public static void randomizeCardOrder(List<ActionCard> cards) {
-	// 	int n = cards.Count;
-	// 	while (n > 1)
-	// 	{
-	// 		n--;
-	// 		int k = CurrentRun.rng.Next(n + 1);
-	// 		(cards[k], cards[n]) = (cards[n], cards[k]);
-	// 	}
-	// }
 
 	public static void randomizeDrawPileOrder() {
 		CurrentRun.Shuffle(DrawPile);

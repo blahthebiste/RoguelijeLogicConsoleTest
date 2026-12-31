@@ -13,5 +13,7 @@ public class FrostMod : Modifier {
     {
         prop.damage -= amount;
         prop.block -= amount;
+        if(prop.damage < 0) prop.damage = 0;
+        if(prop.block < 0) prop.block = 0;
     }
 }

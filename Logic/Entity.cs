@@ -705,7 +705,7 @@ public class Entity : Events
             // Check hero side for Piety, leave peacefully if HP < max piety
             foreach (Entity hero in Battlefield.PlayerSide)
             {
-                if (!this.isInanimate && hero != null && hero.HasStatusEffect("Piety") && hero.GetStatusEffect("Piety")!.amount >= currentHP)
+                if (!isInanimate && hero != null && hero.HasStatusEffect("Piety") && hero.GetStatusEffect("Piety")!.amount >= currentHP)
                 {
                     Console.WriteLine(hero.name + " is too pious! " + name + " leaves combat peacefully.");
                     fleeing = true;
